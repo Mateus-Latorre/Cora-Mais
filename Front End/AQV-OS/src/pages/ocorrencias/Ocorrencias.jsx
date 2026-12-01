@@ -640,7 +640,7 @@ const Ocorrencias = () => {
 
       case "FEEDBACK":
         status = (
-          <span className="oco-badge oco-branco">Finalizada com Feedback</span>
+          <span className="oco-badge oco-branco">Feedback</span>
         );
         break;
 
@@ -723,7 +723,7 @@ const Ocorrencias = () => {
             {status}
 
             {usuario?.perfil === "AQV" && (
-              <button className="btn-excluir" onClick={funcExcluirOcorrencia}>
+              <button className="oco-badge btn-excluir" onClick={funcExcluirOcorrencia}>
                 Excluir
               </button>
             )}

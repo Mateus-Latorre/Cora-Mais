@@ -36,9 +36,10 @@
   min-width: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  margin-left: 303px;
 
+  margin-left: 303px;
   padding: 32px 40px;
+
   box-sizing: border-box;
 
   overflow-x: hidden;
@@ -78,7 +79,6 @@
 
   border: none;
   border-radius: 8px;
-
   padding: 12px 20px;
 
   font-size: 15px;
@@ -122,7 +122,6 @@
 
   background-color: #002962;
   border-radius: 12px;
-
   padding: 18px;
 
   box-shadow: 1px 4px 5px rgba(0, 0, 0, 0.25);
@@ -150,12 +149,11 @@
   font-weight: 600;
 }
 
-/* INDICADORES */
+/* INDICADORES DOS CARDS */
 
 .indicador {
   width: 13px;
   height: 13px;
-
   border-radius: 50%;
 
   display: inline-block;
@@ -199,7 +197,7 @@
   margin-bottom: 30px;
 }
 
-/* CAMPOS PADRÃO DOS FILTROS */
+/* CAMPOS PADRÃO */
 
 .filtros-ocorrencias input,
 .filtros-ocorrencias select {
@@ -252,8 +250,6 @@
   display: block;
 }
 
-/* Mantém a lista acima dos outros elementos */
-
 .filtros-ocorrencias .input-container:focus-within {
   z-index: 100;
 }
@@ -291,8 +287,6 @@
   font-size: 13px;
   opacity: 0.8;
 }
-
-/* FOCO */
 
 .filtros-ocorrencias .input-container input:focus {
   border-color: #ffac78;
@@ -414,7 +408,9 @@
   color: #add5ff;
 }
 
-/* BOTÃO PARA LIMPAR ALUNO */
+/* ==========================================
+   BOTÃO LIMPAR ALUNO
+========================================== */
 
 .filtros-ocorrencias .limpar-busca-aluno {
   position: absolute;
@@ -488,22 +484,34 @@
 
 .tabela-ocorrencias {
   width: 100%;
+  min-width: 0;
+
   overflow-x: auto;
+  overflow-y: visible;
 }
+
+/* ==========================================
+   CABEÇALHO - 5 COLUNAS
+========================================== */
 
 .tabela-cabecalho {
   display: grid;
 
-  grid-template-columns: 1.5fr 1fr 0.8fr 1fr;
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(0, 1.2fr)
+    minmax(0, 0.9fr)
+    minmax(0, 1fr)
+    minmax(0, 1.1fr);
 
   align-items: center;
   gap: 10px;
 
   width: 100%;
-  min-width: 650px;
-  min-height: 48px;
+  min-width: 850px;
+  min-height: 55px;
 
-  padding: 8px 14px;
+  padding: 10px 14px;
   margin-bottom: 12px;
 
   box-sizing: border-box;
@@ -517,17 +525,25 @@
 .tabela-cabecalho span {
   color: #ffac78;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   text-align: center;
 }
+
+.tabela-cabecalho span:first-child {
+  text-align: left;
+}
+
+/* ==========================================
+   CONTEÚDO DA TABELA
+========================================== */
 
 .tabela-conteudo {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
 
   width: 100%;
-  min-width: 650px;
+  min-width: 850px;
 
   box-sizing: border-box;
 
@@ -539,18 +555,27 @@
   overflow: hidden;
 }
 
+/* ==========================================
+   LINHAS - 5 COLUNAS
+========================================== */
+
 .informacoes-ocorrencia {
   display: grid;
 
-  grid-template-columns: 1.5fr 1fr 0.8fr 1fr;
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(0, 1.2fr)
+    minmax(0, 0.9fr)
+    minmax(0, 1fr)
+    minmax(0, 1.1fr);
 
   align-items: center;
   gap: 10px;
 
   width: 100%;
-  min-height: 64px;
+  min-height: 75px;
 
-  padding: 10px 14px;
+  padding: 12px 14px;
   box-sizing: border-box;
 
   border-bottom: 1px solid rgba(255, 172, 120, 0.55);
@@ -569,29 +594,35 @@
   background-color: rgba(173, 213, 255, 0.08);
 }
 
-.informacoes-ocorrencia strong {
-  font-size: 15px;
-  display: block;
-  max-width: 300px;
-  overflow-wrap: break-word;
-}
-
-.tabela-ocorrencias strong {
-  font-size: 14px;
-}
-
-.tabela-ocorrencias p {
-  color: #d2ddf0;
-  font-size: 12px;
-  margin: 4px 0 0;
-}
+/* ==========================================
+   COLUNA 1 - OCORRÊNCIAS
+========================================== */
 
 .descri {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.data,
+.descri strong {
+  display: block;
+  max-width: 300px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  overflow-wrap: break-word;
+}
+
+.descri p {
+  color: #d2ddf0;
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+/* ==========================================
+   COLUNA 2 - PROFESSOR
+========================================== */
+
 .prof {
   display: flex;
   justify-content: center;
@@ -605,7 +636,76 @@
 }
 
 /* ==========================================
-   STATUS DA TABELA
+   COLUNA 3 - DATA
+========================================== */
+
+.data {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+/* ==========================================
+   COLUNA 4 - PRIORIDADE
+========================================== */
+
+.prioridade {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+  text-align: center;
+
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.prioridade strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* BOLINHA */
+
+.indicador-prioridade {
+  width: 12px;
+  height: 12px;
+
+  display: inline-block;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+}
+
+/* ROTINA / BAIXA */
+
+.indicador-prioridade.prioridade-verde {
+  background-color: #3ecf6e;
+}
+
+/* IMPORTANTE / MÉDIA */
+
+.indicador-prioridade.prioridade-amarela {
+  background-color: #ffff83;
+}
+
+/* URGENTE / ALTA */
+
+.indicador-prioridade.prioridade-vermelha {
+  background-color: #c9001b;
+}
+
+/* ==========================================
+   COLUNA 5 - STATUS
 ========================================== */
 
 .status {
@@ -615,10 +715,16 @@
 
   gap: 8px;
 
+  min-width: 0;
   white-space: nowrap;
 
   padding: 5px 8px;
   font-size: 13px;
+}
+
+.status strong {
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .status span {
@@ -626,22 +732,29 @@
   height: 12px;
 
   flex-shrink: 0;
-
   border-radius: 50%;
 }
+
+/* STATUS ABERTA */
 
 .status.aberta span {
   background-color: #ffac78;
 }
 
+/* STATUS EM ANDAMENTO */
+
 .status.andamento span {
   background-color: #add5ff;
 }
 
+/* STATUS FINALIZADA */
+
 .status.finalizada span {
   background-color: #00043a;
-  border: 1px solid var(--azul-claro);
+  border: 1px solid #ffffff;
 }
+
+/* STATUS FEEDBACK */
 
 .status.feedback {
   color: #ffffff;
@@ -662,14 +775,22 @@
 }
 
 /* ==========================================
-   RESPONSIVIDADE - TELAS MÉDIAS / TABLET
+   RESPONSIVIDADE - TELAS MÉDIAS
 ========================================== */
 
 @media (max-width: 1250px) {
   .etapas-ocorrencia {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .container-ocorrencias {
+    padding: 28px 30px;
+  }
 }
+
+/* ==========================================
+   RESPONSIVIDADE - TABLETS
+========================================== */
 
 @media (max-width: 1000px) {
   .container-ocorrencias {
@@ -690,7 +811,7 @@
 }
 
 /* ==========================================
-   RESPONSIVIDADE - CELULAR (<= 768px)
+   RESPONSIVIDADE - CELULARES
 ========================================== */
 
 @media (max-width: 768px) {
@@ -703,9 +824,12 @@
     margin-left: 0;
 
     min-height: 100vh;
+    min-height: 100dvh;
 
     padding: 75px 18px 25px;
   }
+
+  /* CABEÇALHO */
 
   .div-Botao {
     align-items: flex-start;
@@ -724,6 +848,8 @@
     box-sizing: border-box;
     padding: 13px;
   }
+
+  /* CARDS */
 
   .etapas-ocorrencia {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -746,6 +872,8 @@
     font-size: 22px;
   }
 
+  /* FILTROS */
+
   .filtros-ocorrencias {
     grid-template-columns: 1fr;
 
@@ -762,11 +890,13 @@
     height: 44px;
   }
 
-  /* ESCONDE CABEÇALHO DA TABELA */
+  /* ESCONDE CABEÇALHO */
 
   .tabela-cabecalho {
     display: none;
   }
+
+  /* TABELA */
 
   .tabela-conteudo {
     min-width: 0;
@@ -786,6 +916,8 @@
     min-height: unset;
   }
 
+  /* DESCRIÇÃO */
+
   .descri {
     padding-bottom: 10px;
 
@@ -796,9 +928,13 @@
     font-size: 16px;
   }
 
-  .prof,
-  .data,
-  .status {
+  .descri p {
+    font-size: 14px;
+  }
+
+  /* PROFESSOR */
+
+  .prof {
     display: flex;
     justify-content: flex-start;
     text-align: left;
@@ -813,6 +949,14 @@
     margin-right: 4px;
   }
 
+  /* DATA */
+
+  .data {
+    display: flex;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
   .data::before {
     content: "Data: ";
 
@@ -822,7 +966,34 @@
     margin-right: 4px;
   }
 
+  /* PRIORIDADE */
+
+  .prioridade {
+    display: flex;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .prioridade::before {
+    content: "Prioridade: ";
+
+    font-weight: 600;
+    color: #ffac78;
+
+    margin-right: 4px;
+  }
+
+  .prioridade .indicador-prioridade {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* STATUS */
+
   .status {
+    display: flex;
+    justify-content: flex-start;
+
     padding: 8px 10px;
 
     background-color: rgba(0, 4, 58, 0.35);
@@ -833,7 +1004,7 @@
 }
 
 /* ==========================================
-   CELULARES PEQUENOS (<= 400px)
+   CELULARES PEQUENOS
 ========================================== */
 
 @media (max-width: 400px) {
@@ -847,5 +1018,9 @@
 
   .div-Botao h1 {
     font-size: 24px;
+  }
+
+  .informacoes-ocorrencia {
+    padding: 14px;
   }
 }

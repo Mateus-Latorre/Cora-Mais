@@ -1,3 +1,4 @@
+
 using AQV_API.BdContext;
 using AQV_API.DTO;
 using AQV_API.Interfaces;
@@ -43,7 +44,11 @@ namespace AQV_API.Controllers
             }
             catch (Exception ex)
             {
-                return BadRequest(ex.Message);
+                return BadRequest(new
+                {
+                    erro = ex.Message,
+                    detalhe = ex.GetBaseException().Message
+                });
             }
         }
 
@@ -65,7 +70,11 @@ namespace AQV_API.Controllers
             }
             catch (Exception ex)
             {
-                return BadRequest(ex.Message);
+                return BadRequest(new
+                {
+                    erro = ex.Message,
+                    detalhe = ex.GetBaseException().Message
+                });
             }
         }
 
@@ -77,9 +86,13 @@ namespace AQV_API.Controllers
         [Authorize(Roles = "AQV")]
         public IActionResult Cadastrar([FromBody] FeedbackCadastroDTO dto)
         {
+            string etapa = "Início do cadastro";
+
             try
             {
                 // 1. Verifica se a ocorrência existe
+                etapa = "Buscar ocorrência";
+
                 var ocorrencia = _context.Ocorrencias
                     .Find(dto.IdOcorrencia);
 
@@ -88,8 +101,9 @@ namespace AQV_API.Controllers
                     return NotFound("Ocorrência não encontrada.");
                 }
 
-                // 2. Só permite feedback após a devolutiva
-                // A devolutiva altera o status para FINALIZADA
+                // 2. Verifica se a ocorrência foi finalizada
+                etapa = "Verificar status da ocorrência";
+
                 if (ocorrencia.IdOstatus != "FINALIZADA")
                 {
                     return Conflict(
@@ -98,6 +112,8 @@ namespace AQV_API.Controllers
                 }
 
                 // 3. Verifica se já existe um feedback
+                etapa = "Verificar feedback existente";
+
                 if (_feedbackRepository.ExisteParaOcorrencia(dto.IdOcorrencia))
                 {
                     return Conflict(
@@ -106,6 +122,8 @@ namespace AQV_API.Controllers
                 }
 
                 // 4. Cria o feedback
+                etapa = "Criar objeto Feedback";
+
                 var feedback = new Feedback
                 {
                     IdFeedback = Guid.NewGuid(),
@@ -113,16 +131,20 @@ namespace AQV_API.Controllers
                     IdOcorrencia = dto.IdOcorrencia
                 };
 
-                // 5. Salva o feedback e atualiza o status juntos
+                // 5. Adiciona o feedback e altera o status
+                etapa = "Salvar feedback e atualizar status";
+
                 _context.Feedbacks.Add(feedback);
 
                 ocorrencia.IdOstatus = "FEEDBACK";
 
                 _context.SaveChanges();
 
-                // 6. Notifica o usuário que criou a ocorrência
+                // 6. Cadastra a notificação para o criador da ocorrência
                 if (ocorrencia.IdUsuario.HasValue)
                 {
+                    etapa = "Cadastrar notificação";
+
                     var notificacao = new Notificacao
                     {
                         IdNotificacao = Guid.NewGuid(),
@@ -140,6 +162,8 @@ namespace AQV_API.Controllers
                 }
 
                 // 7. Retorna sucesso
+                etapa = "Finalizar cadastro";
+
                 return StatusCode(201, new
                 {
                     mensagem = "Feedback cadastrado com sucesso!",
@@ -151,13 +175,30 @@ namespace AQV_API.Controllers
                 when (ex.GetBaseException() is SqlException sqlEx &&
                       (sqlEx.Number == 2601 || sqlEx.Number == 2627))
             {
-                return Conflict(
-                    "Esta ocorrência já possui um feedback."
-                );
+                return Conflict(new
+                {
+                    erro = "Esta ocorrência já possui um feedback.",
+                    detalhe = ex.GetBaseException().Message,
+                    etapa = etapa
+                });
+            }
+            catch (DbUpdateException ex)
+            {
+                return BadRequest(new
+                {
+                    erro = "Erro ao salvar os dados no banco de dados.",
+                    etapa = etapa,
+                    detalhe = ex.GetBaseException().Message
+                });
             }
             catch (Exception ex)
             {
-                return BadRequest(ex.Message);
+                return BadRequest(new
+                {
+                    erro = ex.Message,
+                    etapa = etapa,
+                    detalhe = ex.GetBaseException().Message
+                });
             }
         }
 
@@ -181,7 +222,11 @@ namespace AQV_API.Controllers
             }
             catch (Exception ex)
             {
-                return BadRequest(ex.Message);
+                return BadRequest(new
+                {
+                    erro = ex.Message,
+                    detalhe = ex.GetBaseException().Message
+                });
             }
         }
 
@@ -206,7 +251,11 @@ namespace AQV_API.Controllers
             }
             catch (Exception ex)
             {
-                return BadRequest(ex.Message);
+                return BadRequest(new
+                {
+                    erro = ex.Message,
+                    detalhe = ex.GetBaseException().Message
+                });
             }
         }
     }

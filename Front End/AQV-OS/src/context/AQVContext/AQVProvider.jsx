@@ -41,7 +41,7 @@ export const AQVProvider = ({ children }) => {
     }
   };
 
-  const marcarComoLidas = async (idUsuario) => {
+  const marcarTodasComoLidas = async (idUsuario) => {
     if (!idUsuario) return;
 
     try {
@@ -65,7 +65,7 @@ export const AQVProvider = ({ children }) => {
       value={{
         listagemNotificacao,
         getNotificacao,
-        marcarComoLidas,
+        marcarTodasComoLidas,
         getOcorrencia,
         listagemOcorrencia,
       }}

@@ -5,7 +5,7 @@
 
 .menu,
 .menu * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 /* ==========================================
@@ -13,31 +13,26 @@
 ========================================== */
 
 .menu {
-    position: fixed;
-    top: 0;
-    left: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
 
-    width: 303px;
-    min-width: 303px;
-    height: 100vh;
-    height: 100dvh;
+  width: 303px;
+  min-width: 303px;
+  height: 100vh;
+  height: 100dvh;
 
-    margin: 0;
-    padding: 20px 25px;
+  margin: 0;
+  padding: 20px 25px;
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    background: linear-gradient(
-        180deg,
-        #0b1e46 0%,
-        #102653 55%,
-        #17366b 100%
-    );
+  background: linear-gradient(180deg, #0b1e46 0%, #102653 55%, #17366b 100%);
 
-    font-family: 'Roboto', sans-serif;
-    overflow: hidden;
-    z-index: 100;
+  font-family: "Roboto", sans-serif;
+  overflow: hidden;
+  z-index: 100;
 }
 
 /* ==========================================
@@ -45,37 +40,37 @@
 ========================================== */
 
 .menu::before {
-    content: "";
-    position: absolute;
+  content: "";
+  position: absolute;
 
-    width: 480px;
-    height: 320px;
+  width: 480px;
+  height: 320px;
 
-    left: -180px;
-    bottom: -145px;
+  left: -180px;
+  bottom: -145px;
 
-    background: #ffad70;
-    border-radius: 50%;
-    transform: rotate(-15deg);
-    pointer-events: none;
-    z-index: 0;
+  background: #ffad70;
+  border-radius: 50%;
+  transform: rotate(-15deg);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .menu::after {
-    content: "";
-    position: absolute;
+  content: "";
+  position: absolute;
 
-    width: 430px;
-    height: 250px;
+  width: 430px;
+  height: 250px;
 
-    left: 100px;
-    bottom: -150px;
+  left: 100px;
+  bottom: -150px;
 
-    background: #173b79;
-    border-radius: 50%;
-    transform: rotate(-20deg);
-    pointer-events: none;
-    z-index: 0;
+  background: #173b79;
+  border-radius: 50%;
+  transform: rotate(-20deg);
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* ==========================================
@@ -83,32 +78,32 @@
 ========================================== */
 
 .logo {
-    position: relative;
-    z-index: 2;
+  position: relative;
+  z-index: 2;
 
-    width: 100%;
+  width: 100%;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 
-    padding: 25px 0 28px;
-    flex-shrink: 0;
+  padding: 25px 0 28px;
+  flex-shrink: 0;
 }
 
 .icon-logoI {
-    width: 48px;
-    height: 55px;
-    object-fit: contain;
-    flex-shrink: 0;
+  width: 48px;
+  height: 55px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .icon-logoT {
-    width: 190px;
-    max-width: 75%;
-    height: auto;
-    object-fit: contain;
+  width: 190px;
+  max-width: 75%;
+  height: auto;
+  object-fit: contain;
 }
 
 /* ==========================================
@@ -116,15 +111,15 @@
 ========================================== */
 
 .LinhaLaranja {
-    position: relative;
-    z-index: 2;
+  position: relative;
+  z-index: 2;
 
-    width: 100%;
-    height: 1px;
+  width: 100%;
+  height: 1px;
 
-    background-color: #ffad70;
-    margin-bottom: 25px;
-    flex-shrink: 0;
+  background-color: #ffad70;
+  margin-bottom: 25px;
+  flex-shrink: 0;
 }
 
 /* ==========================================
@@ -132,59 +127,83 @@
 ========================================== */
 
 .rotas {
-    position: relative;
-    z-index: 2;
+  position: relative;
+  z-index: 2;
 
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: 8px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 8px;
 
-    overflow-y: auto;
+  overflow-y: auto;
 }
 
 .rotas::-webkit-scrollbar {
-    width: 4px;
+  width: 4px;
 }
 
 .rotas::-webkit-scrollbar-thumb {
-    background: rgba(255, 173, 112, 0.4);
-    border-radius: 4px;
+  background: rgba(255, 173, 112, 0.4);
+  border-radius: 4px;
 }
 
 /* Link */
 
 .rota {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
 
-    width: 100%;
-    min-height: 52px;
-    padding: 7px 8px;
-    gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 7px 8px;
+  gap: 12px;
 
-    text-decoration: none;
-    border-radius: 8px;
-    transition: background-color 0.2s ease;
-    flex-shrink: 0;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
 }
 
 .rota:hover {
-    background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.08);
 }
+.notificacao-num {
+  width: 27px;
+  height: 27px;
+  min-width: 27px;
 
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: 8px;
+  padding: 0;
+
+  border-radius: 100%;
+
+  color: #071b43;
+  font-family: "Roboto", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+
+  flex-shrink: 0;
+  background-color: #ffad70;
+}
 /* ==========================================
    ÍCONES
 ========================================== */
 
 .icon-menu {
-    width: 35px;
-    height: 35px;
-    min-width: 35px;
-    object-fit: contain;
-    flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 /* ==========================================
@@ -192,14 +211,14 @@
 ========================================== */
 
 .Texto-menu {
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  padding: 0;
 
-    color: #ffffff;
-    font-size: 21px;
-    font-weight: 600;
-    line-height: 1.2;
-    white-space: nowrap;
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 /* ==========================================
@@ -207,24 +226,24 @@
 ========================================== */
 
 .rota-sair {
-    position: relative;
-    z-index: 3;
+  position: relative;
+  z-index: 3;
 
-    margin-top: auto;
-    margin-bottom: 12px;
-    padding: 10px 8px;
-    flex-shrink: 0;
+  margin-top: auto;
+  margin-bottom: 12px;
+  padding: 10px 8px;
+  flex-shrink: 0;
 }
 
 .Texto-sair {
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  padding: 0;
 
-    color: #071b43;
-    font-size: 21px;
-    font-weight: 600;
-    line-height: 1.2;
-    white-space: nowrap;
+  color: #071b43;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 /* ==========================================
@@ -232,47 +251,47 @@
 ========================================== */
 
 .botao-menu-mobile {
-    display: none;
+  display: none;
 
-    position: fixed;
-    top: 12px;
-    left: 12px;
+  position: fixed;
+  top: 12px;
+  left: 12px;
 
-    width: 45px;
-    height: 45px;
-    padding: 0;
+  width: 45px;
+  height: 45px;
+  padding: 0;
 
-    border: 1px solid #ffad70;
-    border-radius: 12px;
-    background-color: #071b43;
+  border: 1px solid #ffad70;
+  border-radius: 12px;
+  background-color: #071b43;
 
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 5px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
 
-    cursor: pointer;
-    z-index: 1003;
+  cursor: pointer;
+  z-index: 1003;
 }
 
 .botao-menu-mobile span {
-    width: 23px;
-    height: 3px;
-    background-color: #ffad70;
-    border-radius: 5px;
-    transition: 0.3s ease;
+  width: 23px;
+  height: 3px;
+  background-color: #ffad70;
+  border-radius: 5px;
+  transition: 0.3s ease;
 }
 
 .botao-menu-mobile.menu-ativo span:nth-child(1) {
-    transform: translateY(8px) rotate(45deg);
+  transform: translateY(8px) rotate(45deg);
 }
 
 .botao-menu-mobile.menu-ativo span:nth-child(2) {
-    opacity: 0;
+  opacity: 0;
 }
 
 .botao-menu-mobile.menu-ativo span:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
+  transform: translateY(-8px) rotate(-45deg);
 }
 
 /* ==========================================
@@ -280,7 +299,7 @@
 ========================================== */
 
 .fundo-menu-mobile {
-    display: none;
+  display: none;
 }
 
 /* ==========================================
@@ -288,27 +307,27 @@
 ========================================== */
 
 @media (min-width: 769px) {
-    .menu {
-        position: fixed;
-        top: 0;
-        left: 0;
+  .menu {
+    position: fixed;
+    top: 0;
+    left: 0;
 
-        width: 303px;
-        min-width: 303px;
-        max-width: 303px;
+    width: 303px;
+    min-width: 303px;
+    max-width: 303px;
 
-        height: 100vh;
-        height: 100dvh;
+    height: 100vh;
+    height: 100dvh;
 
-        transform: none !important;
-        margin: 0;
-        border-radius: 0;
-    }
+    transform: none !important;
+    margin: 0;
+    border-radius: 0;
+  }
 
-    .botao-menu-mobile,
-    .fundo-menu-mobile {
-        display: none !important;
-    }
+  .botao-menu-mobile,
+  .fundo-menu-mobile {
+    display: none !important;
+  }
 }
 
 /* ==========================================
@@ -316,101 +335,101 @@
 ========================================== */
 
 @media (max-width: 768px) {
-    .botao-menu-mobile {
-        display: flex !important;
-    }
+  .botao-menu-mobile {
+    display: flex !important;
+  }
 
-    .fundo-menu-mobile {
-        display: block;
-        position: fixed;
-        inset: 0;
+  .fundo-menu-mobile {
+    display: block;
+    position: fixed;
+    inset: 0;
 
-        width: 100%;
-        height: 100vh;
-        height: 100dvh;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
 
-        margin: 0;
-        padding: 0;
+    margin: 0;
+    padding: 0;
 
-        background-color: rgba(0, 0, 0, 0.65);
-        z-index: 1000;
-    }
+    background-color: rgba(0, 0, 0, 0.65);
+    z-index: 1000;
+  }
 
-    .menu {
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
+  .menu {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
 
-        width: 290px !important;
-        min-width: 0 !important;
-        max-width: 85vw !important;
+    width: 290px !important;
+    min-width: 0 !important;
+    max-width: 85vw !important;
 
-        height: 100vh !important;
-        height: 100dvh !important;
+    height: 100vh !important;
+    height: 100dvh !important;
 
-        margin: 0 !important;
-        padding: 12px 20px !important;
+    margin: 0 !important;
+    padding: 12px 20px !important;
 
-        border: none !important;
-        border-radius: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
 
-        transform: translateX(-100%) !important;
-        transition: transform 0.3s ease-in-out !important;
-        overflow: hidden !important;
-        z-index: 1001 !important;
-    }
+    transform: translateX(-100%) !important;
+    transition: transform 0.3s ease-in-out !important;
+    overflow: hidden !important;
+    z-index: 1001 !important;
+  }
 
-    .menu.menu-aberto {
-        transform: translateX(0) !important;
-    }
+  .menu.menu-aberto {
+    transform: translateX(0) !important;
+  }
 
-    .logo {
-        padding: 48px 0 22px;
-        gap: 8px;
-    }
+  .logo {
+    padding: 48px 0 22px;
+    gap: 8px;
+  }
 
-    .icon-logoI {
-        width: 43px;
-        height: 48px;
-    }
+  .icon-logoI {
+    width: 43px;
+    height: 48px;
+  }
 
-    .icon-logoT {
-        width: 175px;
-        max-width: 75%;
-    }
+  .icon-logoT {
+    width: 175px;
+    max-width: 75%;
+  }
 
-    .LinhaLaranja {
-        margin-bottom: 22px;
-    }
+  .LinhaLaranja {
+    margin-bottom: 22px;
+  }
 
-    .rotas {
-        gap: 5px;
-    }
+  .rotas {
+    gap: 5px;
+  }
 
-    .rota {
-        min-height: 50px;
-        padding: 7px 6px;
-        gap: 11px;
-    }
+  .rota {
+    min-height: 50px;
+    padding: 7px 6px;
+    gap: 11px;
+  }
 
-    .icon-menu {
-        width: 32px;
-        height: 32px;
-        min-width: 32px;
-    }
+  .icon-menu {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
 
-    .Texto-menu {
-        font-size: 20px;
-    }
+  .Texto-menu {
+    font-size: 20px;
+  }
 
-    .rota-sair {
-        margin-bottom: 12px;
-        padding: 10px 6px;
-    }
+  .rota-sair {
+    margin-bottom: 12px;
+    padding: 10px 6px;
+  }
 
-    .Texto-sair {
-        font-size: 20px;
-    }
+  .Texto-sair {
+    font-size: 20px;
+  }
 }
 
 /* ==========================================
@@ -418,39 +437,39 @@
 ========================================== */
 
 @media (max-width: 380px) {
-    .menu {
-        width: 270px !important;
-        max-width: 85vw !important;
-        padding: 10px 16px !important;
-    }
+  .menu {
+    width: 270px !important;
+    max-width: 85vw !important;
+    padding: 10px 16px !important;
+  }
 
-    .logo {
-        padding-top: 48px;
-    }
+  .logo {
+    padding-top: 48px;
+  }
 
-    .icon-logoI {
-        width: 38px;
-        height: 43px;
-    }
+  .icon-logoI {
+    width: 38px;
+    height: 43px;
+  }
 
-    .icon-logoT {
-        width: 160px;
-    }
+  .icon-logoT {
+    width: 160px;
+  }
 
-    .icon-menu {
-        width: 30px;
-        height: 30px;
-        min-width: 30px;
-    }
+  .icon-menu {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+  }
 
-    .Texto-menu,
-    .Texto-sair {
-        font-size: 19px;
-    }
+  .Texto-menu,
+  .Texto-sair {
+    font-size: 19px;
+  }
 
-    .rota {
-        min-height: 47px;
-    }
+  .rota {
+    min-height: 47px;
+  }
 }
 
 /* ==========================================
@@ -458,41 +477,41 @@
 ========================================== */
 
 @media (max-height: 600px) and (max-width: 768px) {
-    .logo {
-        padding-top: 45px;
-        padding-bottom: 12px;
-    }
+  .logo {
+    padding-top: 45px;
+    padding-bottom: 12px;
+  }
 
-    .icon-logoI {
-        width: 35px;
-        height: 38px;
-    }
+  .icon-logoI {
+    width: 35px;
+    height: 38px;
+  }
 
-    .icon-logoT {
-        width: 150px;
-    }
+  .icon-logoT {
+    width: 150px;
+  }
 
-    .LinhaLaranja {
-        margin-bottom: 12px;
-    }
+  .LinhaLaranja {
+    margin-bottom: 12px;
+  }
 
-    .rotas {
-        gap: 2px;
-    }
+  .rotas {
+    gap: 2px;
+  }
 
-    .rota {
-        min-height: 42px;
-        padding: 5px 6px;
-    }
+  .rota {
+    min-height: 42px;
+    padding: 5px 6px;
+  }
 
-    .icon-menu {
-        width: 27px;
-        height: 27px;
-        min-width: 27px;
-    }
+  .icon-menu {
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+  }
 
-    .Texto-menu,
-    .Texto-sair {
-        font-size: 18px;
-    }
+  .Texto-menu,
+  .Texto-sair {
+    font-size: 18px;
+  }
 }

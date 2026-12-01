@@ -5,6 +5,36 @@ import { Link } from "react-router-dom";
 import { UsuarioContext } from "../../context/UsuarioContext/UsuarioContext";
 import { AQVContext } from "../../context/AQVContext/AQVContext";
 
+// ==========================================
+// IDENTIFICAR COR DA PRIORIDADE
+// ==========================================
+
+const normalizarTexto = (texto) => {
+  return String(texto || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toUpperCase();
+};
+
+const obterClassePrioridade = (prioridade) => {
+  const valor = normalizarTexto(prioridade);
+
+  if (valor === "ROTINA") {
+    return "prioridade-verde";
+  }
+
+  if (valor === "IMPORTANTE") {
+    return "prioridade-amarela";
+  }
+
+  if (valor === "URGENTE") {
+    return "prioridade-vermelha";
+  }
+
+  return "";
+};
+
 const HistOcorrencias = () => {
   const { usuario } = useContext(UsuarioContext);
   const { listagemOcorrencia, getOcorrencia } = useContext(AQVContext);
@@ -20,7 +50,9 @@ const HistOcorrencias = () => {
   // LISTA DE OCORRÊNCIAS
   // ==========================================
 
-  const ocorrencias = listagemOcorrencia || [];
+  const ocorrencias = Array.isArray(listagemOcorrencia)
+    ? listagemOcorrencia
+    : [];
 
   // ==========================================
   // FORMATAR DATA
@@ -78,9 +110,9 @@ const HistOcorrencias = () => {
   // ==========================================
 
   const ocorrenciasFiltradas = ocorrencias.filter((ocorrencia) => {
-    // Filtro por aluno
     const aluno = ocorrencia.idAlunoNavigation;
 
+    // Filtro por aluno
     const correspondeAluno =
       !alunoSelecionado ||
       obterIdAluno(aluno) === obterIdAluno(alunoSelecionado);
@@ -97,6 +129,77 @@ const HistOcorrencias = () => {
     const correspondeData = !filtroData || dataOcorrencia === filtroData;
 
     return correspondeAluno && correspondeStatus && correspondeData;
+  });
+
+  // ==========================================
+  // ORDEM DOS STATUS
+  // ==========================================
+
+  const ordemStatus = {
+    ABERTA: 1,
+    ANDAMENTO: 2,
+    FINALIZADA: 3,
+    FEEDBACK: 4,
+  };
+
+  // ==========================================
+  // ORDEM DAS PRIORIDADES
+  // ==========================================
+
+  const ordemPrioridade = {
+    URGENTE: 1,
+    IMPORTANTE: 2,
+    ROTINA: 3,
+  };
+
+  // ==========================================
+  // CONVERTER DATA PARA ORDENAÇÃO
+  // ==========================================
+
+  const obterTimestamp = (data) => {
+    if (!data) return 0;
+
+    const timestamp = new Date(data).getTime();
+
+    return Number.isFinite(timestamp) ? timestamp : 0;
+  };
+
+  // ==========================================
+  // ORDENAÇÃO DAS OCORRÊNCIAS
+  //
+  // 1º STATUS
+  // 2º PRIORIDADE
+  // 3º DATA MAIS RECENTE
+  // ==========================================
+
+  const ocorrenciasOrdenadas = [...ocorrenciasFiltradas].sort((a, b) => {
+    // PRIMEIRO: STATUS
+
+    const ordemA = ordemStatus[a.idOstatus] ?? 99;
+    const ordemB = ordemStatus[b.idOstatus] ?? 99;
+
+    if (ordemA !== ordemB) {
+      return ordemA - ordemB;
+    }
+
+    // SEGUNDO: PRIORIDADE
+
+    const prioridadeA = normalizarTexto(a.prioridade);
+    const prioridadeB = normalizarTexto(b.prioridade);
+
+    const pesoA = ordemPrioridade[prioridadeA] ?? 99;
+    const pesoB = ordemPrioridade[prioridadeB] ?? 99;
+
+    if (pesoA !== pesoB) {
+      return pesoA - pesoB;
+    }
+
+    // TERCEIRO: DATA MAIS RECENTE
+
+    const dataA = obterTimestamp(a.dataAbertura);
+    const dataB = obterTimestamp(b.dataAbertura);
+
+    return dataB - dataA;
   });
 
   // ==========================================
@@ -175,54 +278,40 @@ const HistOcorrencias = () => {
         {/* CARDS DE STATUS */}
 
         <div className="etapas-ocorrencia">
-          {/* TOTAL */}
-
           <article className="card">
             <div className="caxa">
               <div className="indicador total"></div>
               <h4>Total</h4>
             </div>
-
             <p>{total}</p>
           </article>
-
-          {/* ABERTAS */}
 
           <article className="card">
             <div className="caxa">
               <div className="indicador abertas"></div>
               <h4>Abertas</h4>
             </div>
-
             <p>{abertas}</p>
           </article>
-
-          {/* EM ANDAMENTO */}
 
           <article className="card">
             <div className="caxa">
               <div className="indicador EmAndamento"></div>
               <h4>Em andamento</h4>
             </div>
-
             <p>{andamento}</p>
           </article>
-
-          {/* FINALIZADAS */}
 
           <article className="card">
             <div className="caxa">
               <div className="indicador finalizadas"></div>
               <h4>Finalizadas</h4>
             </div>
-
             <p>{finalizadas}</p>
           </article>
         </div>
 
-        {/* ========================================
-            PESQUISA E FILTROS
-        ======================================== */}
+        {/* PESQUISA E FILTROS */}
 
         <div className="filtros-ocorrencias">
           {/* BUSCA POR ALUNO */}
@@ -314,87 +403,112 @@ const HistOcorrencias = () => {
           />
         </div>
 
-        {/* ========================================
-            TABELA
-        ======================================== */}
+        {/* TABELA */}
 
-        <div className="tabela-cabecalho">
-          <span>OCORRÊNCIAS</span>
-          <span>PROFESSOR</span>
-          <span>DATA</span>
-          <span>STATUS</span>
-        </div>
+        <div className="tabela-ocorrencias">
+          {/* CABEÇALHO - CINCO COLUNAS */}
 
-        <div className="tabela-conteudo">
-          {ocorrenciasFiltradas.length > 0 ? (
-            ocorrenciasFiltradas.map((ocorrencia) => (
-              <Link
-                key={ocorrencia.idOcorrencia}
-                to={`/Ocorrencias/${ocorrencia.idOcorrencia}`}
-                className="informacoes-ocorrencia"
-              >
-                {/* OCORRÊNCIA E ALUNO */}
+          <div className="tabela-cabecalho">
+            <span>OCORRÊNCIAS</span>
+            <span>PROFESSOR</span>
+            <span>DATA</span>
+            <span>PRIORIDADE</span>
+            <span>STATUS</span>
+          </div>
 
-                <div className="descri">
-                  <strong>{ocorrencia.titulo}</strong>
+          {/* CONTEÚDO */}
 
-                  <p>
-                    {ocorrencia.idAlunoNavigation?.nome ||
-                      "Aluno não informado"}
+          <div className="tabela-conteudo">
+            {ocorrenciasOrdenadas.length > 0 ? (
+              ocorrenciasOrdenadas.map((ocorrencia) => {
+                const classePrioridade = obterClassePrioridade(
+                  ocorrencia.prioridade,
+                );
 
-                    {" · "}
+                return (
+                  <Link
+                    key={ocorrencia.idOcorrencia}
+                    to={`/Ocorrencias/${ocorrencia.idOcorrencia}`}
+                    className="informacoes-ocorrencia"
+                  >
+                    {/* OCORRÊNCIA E ALUNO */}
 
-                    {ocorrencia.idAlunoNavigation?.idTurmaNavigation?.nome ||
-                      "Turma não informada"}
-                  </p>
-                </div>
+                    <div className="descri">
+                      <strong>{ocorrencia.titulo}</strong>
 
-                {/* PROFESSOR */}
+                      <p>
+                        {ocorrencia.idAlunoNavigation?.nome ||
+                          "Aluno não informado"}
 
-                <div className="prof">
-                  {ocorrencia.idUsuarioNavigation?.nome || "Não informado"}
-                </div>
+                        {" · "}
 
-                {/* DATA */}
+                        {ocorrencia.idAlunoNavigation?.idTurmaNavigation
+                          ?.nome || "Turma não informada"}
+                      </p>
+                    </div>
 
-                <div className="data">
-                  {formatarData(ocorrencia.dataAbertura)}
-                </div>
+                    {/* PROFESSOR */}
 
-                {/* STATUS */}
+                    <div className="prof">
+                      {ocorrencia.idUsuarioNavigation?.nome || "Não informado"}
+                    </div>
 
-                <div
-                  className={`status ${
-                    ocorrencia.idOstatus === "ABERTA"
-                      ? "aberta"
-                      : ocorrencia.idOstatus === "ANDAMENTO"
-                        ? "andamento"
-                        : ocorrencia.idOstatus === "FINALIZADA"
-                          ? "finalizada"
-                          : ocorrencia.idOstatus === "FEEDBACK"
-                            ? "finalizada"
-                            : ""
-                  }`}
-                >
-                  <span></span>
+                    {/* DATA */}
 
-                  <strong>
-                    {ocorrencia.idOstatus === "ABERTA"
-                      ? "Aberta"
-                      : ocorrencia.idOstatus === "ANDAMENTO"
-                        ? "Em andamento"
-                        : ocorrencia.idOstatus === "FINALIZADA"
-                          ? "Finalizada"
-                          : ocorrencia.idOstatus === "FEEDBACK"
-                            ? "Finalizada com Feedback"
-                            : "Sem status"}
-                  </strong>
-                </div>
-              </Link>
-            ))
-          ) : (
-            <p className="sem-resultados">Nenhuma ocorrência encontrada.</p>
-          )}
+                    <div className="data">
+                      {formatarData(ocorrencia.dataAbertura)}
+                    </div>
+
+                    {/* PRIORIDADE */}
+
+                    <div className="prioridade">
+                      {classePrioridade && (
+                        <span
+                          className={`indicador-prioridade ${classePrioridade}`}
+                        ></span>
+                      )}
+
+                      <strong>
+                        {ocorrencia.prioridade || "Não informada"}
+                      </strong>
+                    </div>
+
+                    {/* STATUS */}
+
+                    <div
+                      className={`status ${
+                        ocorrencia.idOstatus === "ABERTA"
+                          ? "aberta"
+                          : ocorrencia.idOstatus === "ANDAMENTO"
+                            ? "andamento"
+                            : ocorrencia.idOstatus === "FINALIZADA"
+                              ? "finalizada"
+                              : ocorrencia.idOstatus === "FEEDBACK"
+                                ? "finalizada"
+                                : ""
+                      }`}
+                    >
+                      <span></span>
+
+                      <strong>
+                        {ocorrencia.idOstatus === "ABERTA"
+                          ? "Aberta"
+                          : ocorrencia.idOstatus === "ANDAMENTO"
+                            ? "Em andamento"
+                            : ocorrencia.idOstatus === "FINALIZADA"
+                              ? "Finalizada"
+                              : ocorrencia.idOstatus === "FEEDBACK"
+                                ? "Feedback"
+                                : "Sem status"}
+                      </strong>
+                    </div>
+                  </Link>
+                );
+              })
+            ) : (
+              <p className="sem-resultados">Nenhuma ocorrência encontrada.</p>
+            )}
+          </div>
         </div>
       </main>
     </div>

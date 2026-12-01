@@ -198,8 +198,8 @@
 }
 
 .oco-amarelo {
-    background-color: #D8D802;
-    color: #FFFFFF;
+    background-color: #ffff83;
+    color: #002962;
 }
 
 .oco-vermelho {
@@ -232,7 +232,6 @@
 ========================= */
 
 .btn-excluir {
-    width: 110px;
     min-height: 32px;
     padding: 7px 12px;
     box-sizing: border-box;

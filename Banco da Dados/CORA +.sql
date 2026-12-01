@@ -219,3 +219,26 @@ USE CORA;
     UPDATE Usuario
     SET Senha = '$2b$11$6fyx/gExENXjdpVGgKy6geMvCdRs0Kamcg6Gjr3IFqyE8dmP9c4/2'
     WHERE Email = 'ma@gmail.com';
+
+
+
+    SELECT
+    COLUMN_NAME,
+    DATA_TYPE,
+    IS_NULLABLE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_NAME = 'Ocorrencia'
+AND COLUMN_NAME IN (
+    'IdCoordenadorAtual',
+    'IdResponsavelAtual'
+);
+USE CORA;
+
+ALTER TABLE dbo.Ocorrencia
+ADD
+    IdResponsavelAtual UNIQUEIDENTIFIER NULL,
+    IdCoordenadorAtual UNIQUEIDENTIFIER NULL;
+
+USE CORA;
+GO
+USE CORA;
