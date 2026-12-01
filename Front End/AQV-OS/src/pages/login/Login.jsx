@@ -1,9 +1,10 @@
 import { useContext, useState } from "react";
 import "./Login.css";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { UsuarioContext } from "../../context/UsuarioContext/UsuarioContext";
 import { Alerta } from "../../components/alerta/alerta";
 import api from "../../services/Services";
+
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
@@ -66,8 +67,7 @@ function Login() {
 
       console.error("Erro ao fazer login:", error);
     }
-
-}
+  };
 
   return (
     <div className="login-layout">
@@ -104,12 +104,10 @@ function Login() {
               alt=""
               className="icon"
             />
-            <img src="/email.svg" alt="" className="icon" />
-        
           </div>
 
           {/* SENHA */}
-          <div div className="input-wrapper" >
+          <div className="input-wrapper">
             <input
               id="password"
               type={showPassword ? "text" : "password"}
@@ -124,18 +122,20 @@ function Login() {
               className="icon clickable"
               onClick={() => setShowPassword(!showPassword)}
             />
-          </div >
+          </div>
 
-
-          {/* BOTAO */}
-          < button type="button"
+          {/* BOTÃO */}
+          <button
+            type="button"
             className="login-button"
-            onClick={login} >
+            onClick={login}
+          >
             Entrar
-          </ button>
-        </form >
-      </div >
-    </div >
+          </button>
+        </form>
+      </div>
+    </div>
   );
 }
+
 export default Login;

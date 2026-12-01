@@ -1,79 +1,132 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;600;700&display=swap');
 
-/* ===== TELA DE DETALHES DA OCORRÊNCIA ===== */
+/* =========================
+   PÁGINA
+========================= */
 
 .oco-body {
     display: flex;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background-image: url("/fundo.jpg");
     background-repeat: no-repeat;
     background-size: cover;
-    color: var(--branco);
-    background-image: url("/fundo.jpg");
+    background-position: center;
+    background-attachment: fixed;
+    background-color: #00043a;
+
+    color: var(--branco, #ffffff);
+    overflow-x: hidden;
+    font-family: "Roboto", sans-serif;
 }
+
+/* =========================
+   CONTEÚDO
+========================= */
 
 .oco-div {
     flex: 1;
-    height: 100vh;
+    width: calc(100% - 303px);
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin-left: 303px;
+
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 32px 48px 48px;
+
+    padding: 32px 40px 40px;
+    box-sizing: border-box;
+
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-.oco-breadcrumb {
-    font-size: 14px;
-    color: var(--branco);
-    opacity: 0.8;
+.oco-div::-webkit-scrollbar {
+    width: 6px;
 }
+
+.oco-div::-webkit-scrollbar-thumb {
+    background: rgba(173, 213, 255, 0.3);
+    border-radius: 10px;
+}
+
+/* =========================
+   TÍTULO
+========================= */
 
 .oco-h1 {
-    font-size: 34px;
+    font-size: clamp(24px, 3vw, 32px);
     font-weight: 700;
-    color: var(--branco);
+    color: var(--branco, #ffffff);
     margin: 0;
+    max-width: 1100px;
 }
 
-/* ===== CARDS ===== */
+/* =========================
+   CARDS
+========================= */
 
 .oco-card {
-    background-color: var(--azul-transparente);
-    border: 2px solid var(--azul-claro-transparente);
+    width: 100%;
+    max-width: 1100px;
+    min-width: 0;
+    box-sizing: border-box;
+
+    background-color: rgba(0, 4, 58, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid var(--azul-claro-transparente, rgba(173, 213, 255, 0.45));
     border-radius: 10px;
-    padding: 22px 28px;
+
+    padding: 22px;
     display: flex;
     flex-direction: column;
     gap: 14px;
 }
 
 .oco-card-top {
-    background-color: var(--azul-transparente);
-    border: 2px solid var(--azul-claro-transparente);
+    width: 100%;
+    max-width: 1100px;
+    min-width: 0;
+    min-height: 160px;
+    box-sizing: border-box;
+
+    background-color: rgba(0, 4, 58, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid var(--azul-claro-transparente, rgba(173, 213, 255, 0.45));
     border-radius: 10px;
-    padding-left: 22px;
+
+    padding: 22px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 120px;
+    gap: 20px;
 }
 
 .oco-card-head {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
 }
 
-/* ===== ÍCONES E TÍTULOS ===== */
+/* =========================
+   ÍCONES E TÍTULOS
+========================= */
 
 .oco-icone {
     display: flex;
     align-items: center;
     gap: 8px;
+
     font-size: 15px;
-    color: var(--branco);
+    color: var(--branco, #ffffff);
     font-weight: 500;
 }
 
@@ -81,41 +134,59 @@
     width: 20px;
     height: 20px;
     object-fit: contain;
+    flex-shrink: 0;
+}
+
+.oco-icone-img-finalizado {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 .oco-titulo-valor {
-    font-size: 28px;
-    color: var(--branco);
+    font-size: 26px;
+    color: var(--branco, #ffffff);
     font-weight: 700;
-    margin-top: 20px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
-/* ===== BADGES ===== */
+/* =========================
+   BADGES
+========================= */
 
 .oco-badges {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     justify-content: center;
-    gap: 6px;
-    width: 170px;
+    gap: 8px;
+
+    width: 150px;
     flex-shrink: 0;
-    margin-right: 15px;
 }
 
 .oco-badge {
+    width: auto;
+    min-width: 110px;
+    max-width: 100%;
+    min-height: 30px;
     box-sizing: border-box;
+<<<<<<< HEAD
     width: 200px;
     height: 28px;
+=======
+>>>>>>> d4d1001be94fc104ee5289ec26601aa1d384be13
 
     border: none;
     border-radius: 6px;
 
-    padding: 0 10px;
+    padding: 6px 12px;
     margin: 0;
 
-    font-weight: 500;
-    font-size: 15px;
+    font-weight: 600;
+    font-size: 14px;
     text-align: center;
 
     display: flex;
@@ -126,32 +197,32 @@
 
 .oco-verde {
     background-color: #3ECF6E;
-    color: #fff;
+    color: #FFFFFF;
 }
 
 .oco-amarelo {
-    background-color: #E9A23B;
-    color: #fff;
+    background-color: #D8D802;
+    color: #FFFFFF;
 }
 
 .oco-vermelho {
-    background-color: #F24C4C;
-    color: #fff;
+    background-color: #C9001B;
+    color: #FFFFFF;
 }
 
 .oco-azul {
-    background-color: var(--azul-claro);
-    color: var(--azul-escuro);
+    background-color: var(--azul-claro, #ADD5FF);
+    color: var(--azul-escuro, #002962);
 }
 
 .oco-azul-escuro {
-    background-color: #868df8;
-    color: #fff;
+    background-color: #868DF8;
+    color: #FFFFFF;
 }
 
 .oco-laranja {
     background-color: #FFAC78;
-    color: #fff;
+    color: #FFFFFF;
 }
 
 .oco-branco {
@@ -159,96 +230,148 @@
     color: #FFFFFF;
 }
 
-/* ===== ESTUDANTE E TURMA ===== */
-
-.oco-row2 {
-    display: flex;
-    gap: 20px;
-}
+/* =========================
+   EXCLUIR
+========================= */
 
 .btn-excluir {
+<<<<<<< HEAD
     width: 200px;
     height: 27px;
     padding: 0;
+=======
+    width: 110px;
+    min-height: 32px;
+    padding: 7px 12px;
+    box-sizing: border-box;
+
+>>>>>>> d4d1001be94fc104ee5289ec26601aa1d384be13
     background-color: #C9001B;
     color: #FFFFFF;
     border: none;
     border-radius: 6px;
-    font-size: 16px;
-    font-weight: 500;
+
+    font-size: 14px;
+    font-weight: 700;
+
     cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-.oco-vermelho {
-    background-color: #C9001B;
-    color: #FFFFFF;
+    transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .btn-excluir:hover {
     background-color: #A90017;
 }
 
+.btn-excluir:active {
+    transform: scale(0.98);
+}
+
+/* =========================
+   ESTUDANTE E TURMA
+========================= */
+
+.oco-row2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+}
+
 .oco-box-metade {
-    flex: 1;
-    background-color: var(--azul-transparente);
-    border: 2px solid var(--azul-claro-transparente);
+    min-width: 0;
+    box-sizing: border-box;
+
+    background-color: rgba(0, 4, 58, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid var(--azul-claro-transparente, rgba(173, 213, 255, 0.45));
     border-radius: 10px;
-    padding: 12px 16px;
+
+    padding: 14px 16px;
+
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
 }
 
 .oco-box-metade label {
     font-size: 14px;
-    color: var(--branco);
-    opacity: 0.8;
+    color: var(--branco, #ffffff);
+    opacity: 0.85;
 }
 
 .oco-valor {
-    background-color: rgba(0, 4, 58, 0);
-    border: 2px solid var(--azul-claro-transparente);
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 2px solid var(--azul-claro-transparente, rgba(173, 213, 255, 0.45));
     border-radius: 6px;
-    padding: 6px 12px;
-    font-size: 15px;
-    color: var(--branco);
+
+    padding: 9px 12px;
+    font-size: 14px;
+    color: var(--branco, #ffffff);
+    overflow-wrap: anywhere;
 }
 
-/* ===== DESCRIÇÃO ===== */
+/* =========================
+   DESCRIÇÃO
+========================= */
 
 .oco-descricao {
-    background-color: rgba(0, 4, 58, 0);
-    border: 2px solid var(--azul-claro-transparente);
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 2px solid var(--azul-claro-transparente, rgba(173, 213, 255, 0.45));
     border-radius: 6px;
-    padding: 14px 18px;
+
+    padding: 14px 16px;
     font-size: 15px;
     line-height: 1.6;
-    color: var(--branco);
-    word-break: break-all;
+    color: var(--branco, #ffffff);
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
     min-height: 70px;
 }
 
-/* ===== INPUTS ===== */
+/* =========================
+   INPUTS
+========================= */
 
 .oco-input {
     width: 100%;
+    min-width: 0;
     height: 46px;
     min-height: 46px;
     box-sizing: border-box;
 
-    background-color: rgba(0, 4, 58, 0);
+    background-color: rgba(255, 255, 255, 0.04);
     font-family: "Roboto", sans-serif;
-    border: 2px solid var(--azul-claro-transparente);
+
+    border: 2px solid var(--azul-claro-transparente, rgba(173, 213, 255, 0.45));
     border-radius: 6px;
 
-    color: var(--branco);
-    padding: 0 16px;
+    color: var(--branco, #ffffff);
+    padding: 0 14px;
     font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .oco-input::placeholder {
-    font-size: 12px;
-    color: var(--azul-claro);
+    font-size: 13px;
+    color: var(--azul-claro, #ADD5FF);
+    opacity: 0.8;
+}
+
+.oco-input:focus {
+    border-color: var(--laranja-transparente, #f3a06f);
+    background-color: rgba(255, 255, 255, 0.08);
 }
 
 .oco-input:disabled {
@@ -258,10 +381,12 @@
 
 .oco-label {
     font-size: 14px;
-    color: var(--branco);
+    color: var(--branco, #ffffff);
 }
 
-/* ===== MENU PERSONALIZADO ===== */
+/* =========================
+   SELECT PERSONALIZADO
+========================= */
 
 .oco-select-wrapper {
     position: relative;
@@ -270,50 +395,49 @@
     z-index: 10;
 }
 
-/* Campo fechado: azul escuro original */
-
 .oco-select-destino {
     width: 100%;
     height: 46px;
     box-sizing: border-box;
-    padding: 0 16px;
+    padding: 0 14px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
 
-    background-color: rgba(0, 4, 58, 0);
-    border: 2px solid var(--azul-claro-transparente);
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 2px solid var(--azul-claro-transparente, rgba(173, 213, 255, 0.45));
     border-radius: 6px;
 
-    color: var(--branco);
+    color: var(--branco, #ffffff);
     font-family: "Roboto", sans-serif;
     font-size: 14px;
-    font-weight: 400;
 
     cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .oco-select-destino:hover {
-    background-color: rgba(0, 4, 58, 0.2);
+    background-color: rgba(255, 255, 255, 0.08);
 }
 
 .oco-seta-select {
     font-size: 20px;
     line-height: 1;
+    flex-shrink: 0;
 }
 
-/* ===== LISTA DE OPÇÕES ===== */
-
-/* Menu abre para cima */
+/* OPÇÕES */
 
 .oco-opcoes-destino {
     position: absolute;
     bottom: calc(100% + 4px);
-    top: auto;
     left: 0;
 
     width: 100%;
+    max-height: 220px;
+    overflow-y: auto;
     z-index: 100;
 
     display: flex;
@@ -322,17 +446,13 @@
     background-color: #244F9C;
     border: 1px solid #6F98C9;
     border-radius: 6px;
-    overflow: hidden;
-
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
 }
-
-/* Todas as opções azuis */
 
 .oco-opcao-destino {
     width: 100%;
     min-height: 42px;
-    padding: 10px 16px;
+    padding: 10px 14px;
 
     background-color: #244F9C;
     color: #FFFFFF;
@@ -342,90 +462,89 @@
 
     font-family: "Roboto", sans-serif;
     font-size: 14px;
-    font-weight: 400;
 
     cursor: pointer;
+    transition: background-color 0.15s ease;
 }
 
-/* Efeito ao passar o mouse */
-
-.oco-opcao-destino:hover {
+.oco-opcao-destino:hover,
+.oco-opcao-destino.selecionada:hover {
     background-color: #173A78;
 }
-
-/* Opção selecionada continua azul */
 
 .oco-opcao-destino.selecionada {
     background-color: #244F9C;
     color: #FFFFFF;
-    font-weight: 400;
 }
 
-.oco-opcao-destino.selecionada:hover {
-    background-color: #173A78;
-    color: #FFFFFF;
-}
-
-/* ===== LINHA DE ENCAMINHAMENTO ===== */
+/* =========================
+   ENCAMINHAMENTO
+========================= */
 
 .oco-encaminhar-row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) 176px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 160px;
     align-items: center;
     gap: 12px;
     width: 100%;
 }
 
-.oco-encaminhar-row>.oco-input {
+.oco-encaminhar-row > .oco-input {
     width: 100%;
-    height: 46px;
-    min-height: 46px;
     min-width: 0;
-    box-sizing: border-box;
 }
-
-/* ===== BOTÃO ENCAMINHAR ===== */
 
 .oco-btn-enviar {
-    background-color: var(--azul-claro);
-    color: var(--azul-escuro);
-    border: none;
-    border-radius: 6px;
-
+    width: 100%;
+    min-width: 0;
     height: 46px;
-    min-height: 46px;
-    width: 176px;
 
-    font-family: "Roboto", sans-serif;
-    font-weight: 600;
-    font-size: 15px;
-
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.oco-btn-lida{
-        background-color: var(--azul-claro);
-    color: var(--azul-escuro);
+    background-color: var(--azul-claro, #ADD5FF);
+    color: var(--azul-escuro, #002962);
     border: none;
     border-radius: 6px;
 
-    height: 29px;
-    min-height: 29px;
+    font-family: "Roboto", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: filter 0.2s ease, transform 0.1s ease;
+}
+
+.oco-btn-lida {
+    background-color: var(--azul-claro, #ADD5FF);
+    color: var(--azul-escuro, #002962);
+    border: none;
+    border-radius: 6px;
+
+    height: 32px;
+    min-height: 32px;
     width: 176px;
 
     font-family: "Roboto", sans-serif;
     font-weight: 600;
-    font-size: 15px;
+    font-size: 14px;
 
     cursor: pointer;
     display: flex;
     justify-content: center;
     align-items: center;
+    transition: filter 0.2s ease, transform 0.1s ease;
 }
-.oco-btn-enviar:hover {
+
+.oco-btn-enviar:hover,
+.oco-btn-lida:hover {
     filter: brightness(1.08);
+}
+
+.oco-btn-enviar:active,
+.oco-btn-lida:active {
+    transform: scale(0.99);
 }
 
 .oco-btn-enviar:disabled {
@@ -437,51 +556,6 @@
     margin: 0;
 }
 
-/* ===== RESPONSIVIDADE ===== */
-
-@media (max-width: 900px) {
-
-    .oco-div {
-        padding: 24px;
-    }
-
-    .oco-encaminhar-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .oco-encaminhar-row .oco-btn-enviar {
-        grid-column: 1 / -1;
-        width: 100%;
-    }
-}
-
-@media (max-width: 700px) {
-
-    .oco-encaminhar-row {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .oco-encaminhar-row .oco-select-wrapper,
-    .oco-encaminhar-row .oco-input,
-    .oco-encaminhar-row .oco-btn-enviar {
-        width: 100%;
-    }
-
-    .oco-row2 {
-        flex-direction: column;
-    }
-
-    .oco-card-top {
-        padding: 16px;
-    }
-
-    .oco-h1 {
-        font-size: 26px;
-    }
-}
-
 /* ===== BUSCA DE DESTINATÁRIOS ===== */
 
 .oco-destino-busca-wrapper {
@@ -491,11 +565,8 @@
     z-index: 200;
 }
 
-/* ===== LISTA DE RESULTADOS ===== */
 .oco-lista-destinos {
     position: absolute;
-
-    /* Faz a lista abrir para cima */
     bottom: calc(100% + 4px);
     top: auto;
 
@@ -513,15 +584,12 @@
     border: 1px solid #6F98C9;
     border-radius: 6px;
 
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
 }
-
-/* ===== CADA DESTINATÁRIO ===== */
 
 .oco-item-destino {
     width: 100%;
     min-height: 42px;
-
     padding: 10px 16px;
 
     background-color: #244F9C;
@@ -534,13 +602,12 @@
     font-size: 14px;
 
     cursor: pointer;
+    transition: background-color 0.15s ease;
 }
 
 .oco-item-destino:hover {
     background-color: #173A78;
 }
-
-/* ===== LISTA VAZIA ===== */
 
 .oco-destino-vazio {
     margin: 0;
@@ -562,8 +629,8 @@
     appearance: none;
     -webkit-appearance: none;
 
-    background-color: var(--azul-claro);
-    color: var(--azul-escuro);
+    background-color: var(--azul-claro, #ADD5FF);
+    color: var(--azul-escuro, #002962);
 
     border: none;
     border-radius: 6px;
@@ -578,7 +645,7 @@
     align-items: center;
     justify-content: center;
 
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .oco-btn-devolutiva:hover {
@@ -595,11 +662,7 @@
     cursor: not-allowed;
     transform: none;
 }
-.oco-icone-img-finalizado{
-    width: 25px;
-    height: 25px;
-    object-fit: contain;
-}
+
 /* ==========================================
    CABEÇALHO DO CARD DE FEEDBACK
 ========================================== */
@@ -622,4 +685,157 @@
 .oco-feedback-head .oco-badge {
     flex-shrink: 0;
     margin-left: auto;
+}
+
+/* =========================
+   TABLET (<= 1000px)
+========================= */
+
+@media (max-width: 1000px) {
+    .oco-div {
+        padding: 28px 24px;
+    }
+
+    .oco-card-top {
+        padding: 18px;
+    }
+
+    .oco-encaminhar-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .oco-encaminhar-row .oco-btn-enviar {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =========================
+   CELULAR (<= 768px)
+========================= */
+
+@media (max-width: 768px) {
+    .oco-body {
+        background-attachment: scroll;
+    }
+
+    .oco-div {
+        width: 100%;
+        margin-left: 0;
+        padding: 75px 18px 28px;
+        gap: 15px;
+    }
+
+    .oco-h1 {
+        font-size: 26px;
+    }
+
+    .oco-card-top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+
+        min-height: unset;
+        padding: 18px;
+    }
+
+    .oco-card-head {
+        gap: 10px;
+    }
+
+    .oco-titulo-valor {
+        font-size: 22px;
+    }
+
+    .oco-badges {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+        margin: 0;
+        gap: 8px;
+    }
+
+    .oco-badge {
+        min-width: 0;
+        width: auto;
+    }
+
+    .btn-excluir {
+        width: auto;
+        flex: 1;
+        min-width: 90px;
+    }
+
+    .oco-row2 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .oco-box-metade {
+        padding: 12px;
+    }
+
+    .oco-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .oco-descricao {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .oco-encaminhar-row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .oco-encaminhar-row .oco-select-wrapper,
+    .oco-encaminhar-row .oco-input,
+    .oco-encaminhar-row .oco-btn-enviar {
+        width: 100%;
+    }
+
+    .oco-btn-enviar {
+        min-height: 46px;
+    }
+
+    .oco-feedback-head {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================
+   CELULARES PEQUENOS (<= 400px)
+========================= */
+
+@media (max-width: 400px) {
+    .oco-div {
+        padding: 70px 13px 22px;
+    }
+
+    .oco-h1 {
+        font-size: 23px;
+    }
+
+    .oco-card-top,
+    .oco-card {
+        padding: 13px;
+    }
+
+    .oco-titulo-valor {
+        font-size: 19px;
+    }
+
+    .oco-icone {
+        font-size: 13px;
+    }
+
+    .oco-badge {
+        font-size: 12px;
+        padding: 6px 9px;
+    }
 }
