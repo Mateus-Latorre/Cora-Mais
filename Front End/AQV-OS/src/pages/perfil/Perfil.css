@@ -609,9 +609,6 @@
     .titulo_2_ {
         font-size: 22px;
     }
-<<<<<<< HEAD
-=======
-=======
 .perfil-body {
     display: flex;
     max-width: 100vw;
@@ -830,6 +827,5 @@
     /* display: flex; */
     justify-content: flex-end;
     /* margin-top: 3px; */
->>>>>>> 8ae198dfda9a96a73eb2d62638bb8719b30cc19c
->>>>>>> bcb3a546ff7566f263880869708934d89b149254
-}
+
+}}

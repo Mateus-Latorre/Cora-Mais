@@ -11,21 +11,31 @@ const HistOcorrencias = () => {
 
   const [busca, setBusca] = useState("");
   const [alunoSelecionado, setAlunoSelecionado] = useState(null);
+  const [visibilidade, setVisibilidade] = useState(false);
+
   const [filtroStatus, setFiltroStatus] = useState("");
   const [filtroData, setFiltroData] = useState("");
 
-  // Lista de ocorrências
+  // ==========================================
+  // LISTA DE OCORRÊNCIAS
+  // ==========================================
+
   const ocorrencias = listagemOcorrencia || [];
 
   // ==========================================
   // FORMATAR DATA
   // ==========================================
 
-const formatarData = (data) => {
+  const formatarData = (data) => {
     if (!data) return "Não informado";
 
-    return String(data).slice(0, 10).split("-").reverse().slice(0, 2).join("/");
-};
+    const partes = String(data).slice(0, 10).split("-");
+
+    if (partes.length !== 3) return "Não informado";
+
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+  };
+
   // ==========================================
   // IDENTIFICADOR DO ALUNO
   // ==========================================
@@ -67,7 +77,6 @@ const formatarData = (data) => {
   // APLICAÇÃO DOS FILTROS
   // ==========================================
 
-  // Aplicação dos três filtros
   const ocorrenciasFiltradas = ocorrencias.filter((ocorrencia) => {
     // Filtro por aluno
     const aluno = ocorrencia.idAlunoNavigation;
@@ -110,9 +119,7 @@ const formatarData = (data) => {
     (o) => o.idOstatus === "FEEDBACK",
   ).length;
 
-
-  // Total de ocorrências após a aplicação dos filtros
-  const total = ocorrenciasFiltradas.length - feedback; // Subtrai o número de ocorrências com status "FEEDBACK" do total
+  const total = ocorrenciasFiltradas.length - feedback;
 
   // ==========================================
   // CARREGAR OCORRÊNCIAS
@@ -123,6 +130,26 @@ const formatarData = (data) => {
       getOcorrencia(usuario.idUsuario);
     }
   }, [usuario?.idUsuario]);
+
+  // ==========================================
+  // SELECIONAR ALUNO
+  // ==========================================
+
+  const selecionarAluno = (aluno) => {
+    setAlunoSelecionado(aluno);
+    setBusca(aluno.nome);
+    setVisibilidade(false);
+  };
+
+  // ==========================================
+  // LIMPAR PESQUISA
+  // ==========================================
+
+  const limparBusca = () => {
+    setBusca("");
+    setAlunoSelecionado(null);
+    setVisibilidade(false);
+  };
 
   // ==========================================
   // TELA
@@ -155,6 +182,7 @@ const formatarData = (data) => {
               <div className="indicador total"></div>
               <h4>Total</h4>
             </div>
+
             <p>{total}</p>
           </article>
 
@@ -165,6 +193,7 @@ const formatarData = (data) => {
               <div className="indicador abertas"></div>
               <h4>Abertas</h4>
             </div>
+
             <p>{abertas}</p>
           </article>
 
@@ -175,6 +204,7 @@ const formatarData = (data) => {
               <div className="indicador EmAndamento"></div>
               <h4>Em andamento</h4>
             </div>
+
             <p>{andamento}</p>
           </article>
 
@@ -185,53 +215,78 @@ const formatarData = (data) => {
               <div className="indicador finalizadas"></div>
               <h4>Finalizadas</h4>
             </div>
+
             <p>{finalizadas}</p>
           </article>
         </div>
 
-        {/* PESQUISA E FILTROS */}
+        {/* ========================================
+            PESQUISA E FILTROS
+        ======================================== */}
 
         <div className="filtros-ocorrencias">
           {/* BUSCA POR ALUNO */}
 
-          <div className="input-container">
+          <div
+            className="input-container"
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) {
+                setVisibilidade(false);
+              }
+            }}
+          >
             <i className="fa-solid fa-user icon">
-              <img src="lupa.svg" alt="" />
+              <img src="/lupa.svg" alt="" />
             </i>
 
             <input
               type="text"
               placeholder="Buscar por CPF ou nome"
               value={busca}
+              autoComplete="off"
               onChange={(e) => {
                 setBusca(e.target.value);
                 setAlunoSelecionado(null);
+                setVisibilidade(true);
               }}
+              onFocus={() => setVisibilidade(true)}
             />
 
             {/* RESULTADOS DA BUSCA */}
 
-            {!alunoSelecionado && busca.trim() !== "" && (
-              <div className="resultado-busca">
+            {visibilidade && !alunoSelecionado && busca.trim() !== "" && (
+              <section className="list-alu">
                 {alunosEncontrados.length > 0 ? (
                   alunosEncontrados.map((aluno) => (
                     <button
                       type="button"
+                      className="alu"
                       key={obterIdAluno(aluno)}
-                      className="opcao-aluno"
-                      onClick={() => {
-                        setAlunoSelecionado(aluno);
-                        setBusca(aluno.nome);
-                      }}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => selecionarAluno(aluno)}
                     >
                       <strong>{aluno.nome}</strong>
-                      <span>CPF: {aluno.cpf}</span>
+
+                      <span>CPF: {aluno.cpf || "Não informado"}</span>
                     </button>
                   ))
                 ) : (
                   <p className="sem-resultados">Nenhum aluno encontrado.</p>
                 )}
-              </div>
+              </section>
+            )}
+
+            {/* LIMPAR ALUNO SELECIONADO */}
+
+            {alunoSelecionado && (
+              <button
+                type="button"
+                className="limpar-busca-aluno"
+                onClick={limparBusca}
+                title="Limpar aluno selecionado"
+              >
+                ×
+              </button>
             )}
           </div>
 
@@ -246,6 +301,7 @@ const formatarData = (data) => {
               <option value="ABERTA">Aberta</option>
               <option value="ANDAMENTO">Em andamento</option>
               <option value="FINALIZADA">Finalizada</option>
+              <option value="FEEDBACK">Feedback</option>
             </select>
           </div>
 
@@ -258,7 +314,9 @@ const formatarData = (data) => {
           />
         </div>
 
-        {/* TABELA */}
+        {/* ========================================
+            TABELA
+        ======================================== */}
 
         <div className="tabela-cabecalho">
           <span>OCORRÊNCIAS</span>
@@ -282,9 +340,12 @@ const formatarData = (data) => {
 
                   <p>
                     {ocorrencia.idAlunoNavigation?.nome ||
-                      "Aluno não informado"} {"  ·  "} {ocorrencia.idAlunoNavigation?.idTurmaNavigation?.nome || "Turma não informada"}
+                      "Aluno não informado"}
 
+                    {" · "}
 
+                    {ocorrencia.idAlunoNavigation?.idTurmaNavigation?.nome ||
+                      "Turma não informada"}
                   </p>
                 </div>
 
@@ -292,7 +353,6 @@ const formatarData = (data) => {
 
                 <div className="prof">
                   {ocorrencia.idUsuarioNavigation?.nome || "Não informado"}
-                  {console.log("ocorrencia.idUsuarioNavigation?.nome", ocorrencia.idUsuarioNavigation?.nome)}
                 </div>
 
                 {/* DATA */}
@@ -311,7 +371,7 @@ const formatarData = (data) => {
                         ? "andamento"
                         : ocorrencia.idOstatus === "FINALIZADA"
                           ? "finalizada"
-                           : ocorrencia.idOstatus === "FEEDBACK"
+                          : ocorrencia.idOstatus === "FEEDBACK"
                             ? "finalizada"
                             : ""
                   }`}
