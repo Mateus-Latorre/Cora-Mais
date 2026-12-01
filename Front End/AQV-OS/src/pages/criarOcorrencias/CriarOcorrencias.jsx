@@ -127,7 +127,7 @@ const NovaOcorrencia = () => {
                             <div className="input">
                                 <h5>Titulo da Ocorrência</h5>
 
-                                <input type="text" placeholder="Ex: Atraso freuqentenas entregas das atividades" value={titulo || ""} onChange={(e) => setTitulo(e.target.value)} />
+                                <input type="text" placeholder="Ex: Atraso frequentadas entregas das atividades" value={titulo || ""} onChange={(e) => setTitulo(e.target.value)} />
                             </div>
 
                             <div className="input">

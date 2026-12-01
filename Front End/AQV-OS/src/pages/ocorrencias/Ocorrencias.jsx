@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import Menu from "../../components/menu/menu";
 import "./Ocorrencias.css";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { UsuarioContext } from "../../context/UsuarioContext/UsuarioContext";
 import api from "../../services/Services";
 import { Alerta } from "../../components/alerta/alerta";
@@ -45,6 +45,9 @@ const Ocorrencias = () => {
   // Feedback da ocorrência
   // feedback guarda o OBJETO completo retornado pela API
   const [feedback, setFeedback] = useState(null);
+
+  // Evita enviar duas requisições de visualização para o mesmo feedback
+  const visualizacaoEmAndamento = useRef(null);
 
   // cadFeedback guarda somente o texto digitado
   const [cadFeedback, setCadFeedback] = useState("");
@@ -333,6 +336,47 @@ const Ocorrencias = () => {
   };
 
   // ==========================================
+  // REGISTRAR VISUALIZAÇÃO AUTOMATICAMENTE
+  // ==========================================
+
+  const registrarVisualizacaoAutomatica = async () => {
+    if (!feedback?.idFeedback || feedback.lido) return;
+
+    // O professor criador ou o coordenador destinatário pode visualizar
+    const professorDestinatario =
+      usuario?.perfil === "Professor" && ehCriadorOcorrencia;
+
+    const coordenadorDestinatario =
+      usuario?.perfil === "Coordenador" &&
+      histEncaminhamentos.some(
+        (item) =>
+          item?.idUsuarioCoordenador != null &&
+          String(item.idUsuarioCoordenador) === String(idUsuarioLogado),
+      );
+
+    if (!professorDestinatario && !coordenadorDestinatario) return;
+
+    // Evita chamadas duplicadas (inclusive no React StrictMode)
+    if (visualizacaoEmAndamento.current === feedback.idFeedback) return;
+    visualizacaoEmAndamento.current = feedback.idFeedback;
+
+    try {
+      await api.patch(`/Feedback/${feedback.idFeedback}/lido`);
+
+      setFeedback((anterior) => ({
+        ...anterior,
+        lido: true,
+      }));
+    } catch (error) {
+      visualizacaoEmAndamento.current = null;
+      console.error(
+        "Erro ao registrar visualização do feedback:",
+        error.response?.data || error.message,
+      );
+    }
+  };
+
+  // ==========================================
   // BUSCAR RESPONSÁVEIS OU COORDENADORES
   // ==========================================
 
@@ -595,7 +639,15 @@ const Ocorrencias = () => {
         break;
 
       case "FEEDBACK":
-        status = <span className="oco-badge oco-branco">Feedback</span>;
+        status = (
+          <span className="oco-badge oco-branco">Finalizada com Feedback</span>
+        );
+        break;
+
+      case "VISUALIZADO_FEEDBACK":
+        status = (
+          <span className="oco-badge oco-verde">Visualizado com Feedback</span>
+        );
         break;
 
       default:
@@ -621,6 +673,27 @@ const Ocorrencias = () => {
       buscarFeedback();
     }
   }, [idOcorrencia, usuario?.idUsuario, usuario?.id, usuario?.perfil]);
+
+  // Ao abrir o detalhe, registra a visualização para o destinatário do feedback
+  useEffect(() => {
+    if (
+      ["FEEDBACK", "VISUALIZADO_FEEDBACK"].includes(
+        dadosOcorrencia?.idOstatus,
+      ) &&
+      feedback?.idFeedback &&
+      !feedback.lido
+    ) {
+      registrarVisualizacaoAutomatica();
+    }
+  }, [
+    dadosOcorrencia?.idOstatus,
+    feedback?.idFeedback,
+    feedback?.lido,
+    usuario?.perfil,
+    idUsuarioLogado,
+    histEncaminhamentos,
+    ehCriadorOcorrencia,
+  ]);
 
   // ==========================================
   // TELA
@@ -982,7 +1055,9 @@ const Ocorrencias = () => {
 
         {/* FEEDBACK JÁ REGISTRADO */}
 
-        {dadosOcorrencia?.idOstatus === "FEEDBACK" &&
+        {["FEEDBACK", "VISUALIZADO_FEEDBACK"].includes(
+          dadosOcorrencia?.idOstatus,
+        ) &&
           usuario?.perfil === "AQV" && (
             <div className="oco-card">
               <div className="oco-card-head">
@@ -999,13 +1074,28 @@ const Ocorrencias = () => {
               <p className="oco-encaminhar-msg">
                 Esta ocorrência já recebeu um feedback.
               </p>
+
+              {feedback && (
+                <div>
+                  {feedback.lido ? (
+                    <span className="oco-badge oco-verde">Visualizado</span>
+                  ) : (
+                    <span className="oco-badge oco-vermelho">
+                      Não visualizado
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
           )}
 
         {/* FEEDBACK VISÍVEL PARA O PROFESSOR CRIADOR */}
 
-        {ehCriadorOcorrencia &&
-          dadosOcorrencia?.idOstatus === "FEEDBACK" &&
+        {usuario?.perfil === "Professor" &&
+          ehCriadorOcorrencia &&
+          ["FEEDBACK", "VISUALIZADO_FEEDBACK"].includes(
+            dadosOcorrencia?.idOstatus,
+          ) &&
           feedback && (
             <div className="oco-card">
               <div className="oco-card-head oco-feedback-head">
@@ -1018,24 +1108,41 @@ const Ocorrencias = () => {
                   Feedback
                 </span>
 
-                {feedback.lido ? (
-                  <span className="oco-badge oco-verde">Lido</span>
-                ) : (
-                  <span className="oco-badge oco-vermelho">Não lido</span>
-                )}
+                <span className="oco-badge oco-azul-escuro">
+                  Feedback recebido
+                </span>
               </div>
 
               <p className="oco-encaminhar-msg">{feedback.mensagem}</p>
+            </div>
+          )}
 
-              {!feedback.lido && (
-                <button
-                  type="button"
-                  className="oco-btn-lida"
-                  onClick={marcarFeedbackComoLido}
-                >
-                  <p className="txt-btn-enviar">Marcar como lido</p>
-                </button>
-              )}
+        {/* FEEDBACK VISÍVEL PARA O COORDENADOR DESTINATÁRIO */}
+        {usuario?.perfil === "Coordenador" &&
+          histEncaminhamentos.some(
+            (item) =>
+              item?.idUsuarioCoordenador != null &&
+              String(item.idUsuarioCoordenador) === String(idUsuarioLogado),
+          ) &&
+          ["FEEDBACK", "VISUALIZADO_FEEDBACK"].includes(
+            dadosOcorrencia?.idOstatus,
+          ) &&
+          feedback && (
+            <div className="oco-card">
+              <div className="oco-card-head oco-feedback-head">
+                <span className="oco-icone">
+                  <img
+                    src="/finalizado.png"
+                    alt=""
+                    className="oco-icone-img-finalizado"
+                  />
+                  Feedback
+                </span>
+                <span className="oco-badge oco-azul-escuro">
+                  Feedback recebido
+                </span>
+              </div>
+              <p className="oco-encaminhar-msg">{feedback.mensagem}</p>
             </div>
           )}
       </div>

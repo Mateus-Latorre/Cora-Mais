@@ -273,9 +273,7 @@ function Cadastro() {
           </button>
         </form>
 
-        <p className="signup-text">
-          Já tem conta? <Link to="/login">Entrar</Link>
-        </p>
+
       </div>
     </div>
   );

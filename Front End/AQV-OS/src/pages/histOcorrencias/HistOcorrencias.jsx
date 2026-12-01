@@ -21,12 +21,11 @@ const HistOcorrencias = () => {
   // FORMATAR DATA
   // ==========================================
 
-  const formatarData = (data) => {
+const formatarData = (data) => {
     if (!data) return "Não informado";
 
-    return String(data).slice(0, 10).split("-").reverse().join("/");
-  };
-
+    return String(data).slice(0, 10).split("-").reverse().slice(0, 2).join("/");
+};
   // ==========================================
   // IDENTIFICADOR DO ALUNO
   // ==========================================
@@ -107,12 +106,13 @@ const HistOcorrencias = () => {
     (o) => o.idOstatus === "FINALIZADA",
   ).length;
 
-  const feedbacks = ocorrenciasFiltradas.filter(
+  const feedback = ocorrenciasFiltradas.filter(
     (o) => o.idOstatus === "FEEDBACK",
   ).length;
 
+
   // Total de ocorrências após a aplicação dos filtros
-  const total = ocorrenciasFiltradas.length;
+  const total = ocorrenciasFiltradas.length - feedback; // Subtrai o número de ocorrências com status "FEEDBACK" do total
 
   // ==========================================
   // CARREGAR OCORRÊNCIAS
@@ -187,16 +187,6 @@ const HistOcorrencias = () => {
             </div>
             <p>{finalizadas}</p>
           </article>
-
-          {/* FEEDBACK */}
-
-          <article className="card">
-            <div className="caxa">
-              <div className="indicador feedback"></div>
-              <h4>Feedback</h4>
-            </div>
-            <p>{feedbacks}</p>
-          </article>
         </div>
 
         {/* PESQUISA E FILTROS */}
@@ -256,7 +246,6 @@ const HistOcorrencias = () => {
               <option value="ABERTA">Aberta</option>
               <option value="ANDAMENTO">Em andamento</option>
               <option value="FINALIZADA">Finalizada</option>
-              <option value="FEEDBACK">Feedback</option>
             </select>
           </div>
 
@@ -293,7 +282,9 @@ const HistOcorrencias = () => {
 
                   <p>
                     {ocorrencia.idAlunoNavigation?.nome ||
-                      "Aluno não informado"}
+                      "Aluno não informado"} {"  ·  "} {ocorrencia.idAlunoNavigation?.idTurmaNavigation?.nome || "Turma não informada"}
+
+
                   </p>
                 </div>
 
@@ -320,8 +311,8 @@ const HistOcorrencias = () => {
                         ? "andamento"
                         : ocorrencia.idOstatus === "FINALIZADA"
                           ? "finalizada"
-                          : ocorrencia.idOstatus === "FEEDBACK"
-                            ? "feedback"
+                           : ocorrencia.idOstatus === "FEEDBACK"
+                            ? "finalizada"
                             : ""
                   }`}
                 >
@@ -335,7 +326,7 @@ const HistOcorrencias = () => {
                         : ocorrencia.idOstatus === "FINALIZADA"
                           ? "Finalizada"
                           : ocorrencia.idOstatus === "FEEDBACK"
-                            ? "Feedback"
+                            ? "Finalizada com Feedback"
                             : "Sem status"}
                   </strong>
                 </div>

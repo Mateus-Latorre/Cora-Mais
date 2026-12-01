@@ -30,6 +30,11 @@ const Menu = () => {
                     <h2 className="Texto-menu">Perfil</h2>
                 </Link>
 
+                <Link className="rota" to="/Cadastro">
+                    <img src="/Cadastro.svg" alt="imagem pra tela de Cadastro" className="icon-menu" />
+                    <h2 className="Texto-menu">Cadastro</h2>
+                </Link>
+
             </div>
             <Link className="rota" to="/" on onClick={sair}>
                 <img src="/Img-Sair.svg" alt="imagem pra tela de login" className="icon-menu" />
