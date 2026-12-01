@@ -1,158 +1,117 @@
 import { Link, useLocation } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import "./menu.css";
+import { UsuarioContext } from "../../context/UsuarioContext/UsuarioContext";
 
 const Menu = () => {
-    const [menuAberto, setMenuAberto] = useState(false);
-    const location = useLocation();
+  const [menuAberto, setMenuAberto] = useState(false);
+  const location = useLocation();
+  const { usuario } = useContext(UsuarioContext);
+  const [quantidadeNaoLidas, setQuantidadeNaoLidas] = useState(34);
+  // Fecha o menu ao trocar de página
+  useEffect(() => {
+    setMenuAberto(false);
+  }, [location.pathname]);
 
-    // Fecha o menu ao trocar de página
-    useEffect(() => {
+  // Fecha o menu ao voltar para a versão desktop
+  useEffect(() => {
+    const verificarTela = () => {
+      if (window.innerWidth > 768) {
         setMenuAberto(false);
-    }, [location.pathname]);
-
-    // Fecha o menu ao voltar para o computador
-    useEffect(() => {
-        const verificarTela = () => {
-            if (window.innerWidth > 768) {
-                setMenuAberto(false);
-            }
-        };
-
-        window.addEventListener("resize", verificarTela);
-
-        return () => {
-            window.removeEventListener("resize", verificarTela);
-        };
-    }, []);
-
-    // Função para sair
-    const sair = () => {
-        localStorage.clear();
-        sessionStorage.clear();
+      }
     };
 
-    return (
-        <>
-            {/* BOTÃO MENU RESPONSIVO */}
-            <button
-                className={`botao-menu-mobile ${menuAberto ? "menu-ativo" : ""}`}
-                onClick={() => setMenuAberto(!menuAberto)}
-                aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
-                aria-expanded={menuAberto}
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+    window.addEventListener("resize", verificarTela);
 
-            {/* FUNDO ESCURO */}
-            {menuAberto && (
-                <div
-                    className="fundo-menu-mobile"
-                    onClick={() => setMenuAberto(false)}
-                />
-            )}
+    return () => {
+      window.removeEventListener("resize", verificarTela);
+    };
+  }, []);
 
-            {/* MENU LATERAL */}
-            <header className={`menu ${menuAberto ? "menu-aberto" : ""}`}>
+  // Fecha o menu manualmente
+  const fecharMenu = () => {
+    setMenuAberto(false);
+  };
 
-                {/* LOGO */}
-                <div className="logo">
-                    <img
-                        src="/Logo-Img.svg"
-                        alt="Logo AQV"
-                        className="icon-logoI"
-                    />
+  // Função para sair da conta
+  const sair = () => {
+    localStorage.clear();
+    sessionStorage.clear();
+    setMenuAberto(false);
+  };
 
-                    <img
-                        src="/Logo-Texto.svg"
-                        alt="AQV-OS"
-                        className="icon-logoT"
-                    />
-                </div>
+  return (
+    <>
+      {/* BOTÃO MENU RESPONSIVO */}
+      <button
+        type="button"
+        className={`botao-menu-mobile ${menuAberto ? "menu-ativo" : ""}`}
+        onClick={() => setMenuAberto(!menuAberto)}
+        aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+        aria-expanded={menuAberto}
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-                {/* LINHA LARANJA */}
-                <div className="LinhaLaranja" />
+      {/* FUNDO ESCURO DO MENU MOBILE */}
+      {menuAberto && <div className="fundo-menu-mobile" onClick={fecharMenu} />}
 
-                {/* NAVEGAÇÃO */}
-                <div className="rotas">
+      {/* MENU LATERAL */}
+      <header className={`menu ${menuAberto ? "menu-aberto" : ""}`}>
+        {/* LOGO */}
+        <div className="logo">
+          <img src="/Logo-Img.svg" alt="Logo AQV" className="icon-logoI" />
 
-                    {/* INÍCIO */}
-                    <Link className="rota" to="/DashBoard">
-                        <img
-                            src="/Img-Casa.svg"
-                            alt=""
-                            className="icon-menu"
-                        />
+          <img src="/Logo-Texto.svg" alt="AQV-OS" className="icon-logoT" />
+        </div>
 
-                        <h2 className="Texto-menu">Inicio</h2>
-                    </Link>
+        {/* LINHA LARANJA */}
+        <div className="LinhaLaranja"></div>
 
-                    {/* NOTIFICAÇÕES */}
-                    <Link className="rota" to="/Notificacoes">
-                        <img
-                            src="/Img-Notificacao.svg"
-                            alt=""
-                            className="icon-menu"
-                        />
+        {/* NAVEGAÇÃO */}
+        <nav className="rotas">
+          {/* INÍCIO */}
+          <Link className="rota" to="/DashBoard" onClick={fecharMenu}>
+            <img src="/Img-Casa.svg" alt="" className="icon-menu" />
 
-                        <h2 className="Texto-menu">Notificações</h2>
-                    </Link>
+            <h2 className="Texto-menu">Início</h2>
+          </Link>
 
-                    {/* PERFIL */}
-                    <Link className="rota" to="/Perfil">
-                        <img
-                            src="/Img-Perfil-Laran.svg"
-                            alt=""
-                            className="icon-menu"
-                        />
+          {/* NOTIFICAÇÕES */}
+          <Link className="rota" to="/Notificacoes" onClick={fecharMenu}>
+            <img src="/Img-Notificacao.svg" alt="" className="icon-menu" />
 
-                        <h2 className="Texto-menu">Perfil</h2>
-                    </Link>
+            <h2 className="Texto-menu">Notificações</h2>
+            {quantidadeNaoLidas > 0 && <span className="notificacao-num" >{quantidadeNaoLidas}</span>}
+          </Link>
 
-                </div>
+          {/* PERFIL */}
+          <Link className="rota" to="/Perfil" onClick={fecharMenu}>
+            <img src="/Img-Perfil-Laran.svg" alt="" className="icon-menu" />
 
-                {/* SAIR */}
-                <Link
-                    className="rota rota-sair"
-                    to="/"
-                    onClick={sair}
-                >
-                    <img
-                        src="/Img-Sair.svg"
-                        alt=""
-                        className="icon-menu"
-                    />
+            <h2 className="Texto-menu">Perfil</h2>
+          </Link>
 
-                    <h2 className="Texto-sair">Sair</h2>
-                </Link>
+          {/* CADASTRO */}
+          {usuario?.perfil === "AQV" && (
+            <Link className="rota" to="/Cadastro" onClick={fecharMenu}>
+              <img src="/Cadastro.svg" alt="" className="icon-menu" />
 
-<<<<<<< HEAD
-                <Link className="rota" to="/Perfil">
-                    <img src="/Img-Perfil-Laran.svg" alt="imagem pra tela de Perfil" className="icon-menu" />
-                    <h2 className="Texto-menu">Perfil</h2>
-                </Link>
-
-                <Link className="rota" to="/Cadastro">
-                    <img src="/Cadastro.svg" alt="imagem pra tela de Cadastro" className="icon-menu" />
-                    <h2 className="Texto-menu">Cadastro</h2>
-                </Link>
-
-            </div>
-            <Link className="rota" to="/" on onClick={sair}>
-                <img src="/Img-Sair.svg" alt="imagem pra tela de login" className="icon-menu" />
-                <h2 className="Texto-sair">Sair</h2>
-
+              <h2 className="Texto-menu">Cadastro</h2>
             </Link>
-        </header>
-    )
-}
-=======
-            </header>
-        </>
-    );
+          )}
+        </nav>
+        {/* SAIR */}
+        <Link className="rota rota-sair" to="/" onClick={sair}>
+          <img src="/Img-Sair.svg" alt="" className="icon-menu" />
+
+          <h2 className="Texto-sair">Sair</h2>
+        </Link>
+      </header>
+    </>
+  );
 };
->>>>>>> d4d1001be94fc104ee5289ec26601aa1d384be13
 
 export default Menu;

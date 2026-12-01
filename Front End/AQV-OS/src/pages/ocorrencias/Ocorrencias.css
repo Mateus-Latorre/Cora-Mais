@@ -173,11 +173,8 @@
     max-width: 100%;
     min-height: 30px;
     box-sizing: border-box;
-<<<<<<< HEAD
     width: 200px;
     height: 28px;
-=======
->>>>>>> d4d1001be94fc104ee5289ec26601aa1d384be13
 
     border: none;
     border-radius: 6px;
@@ -235,17 +232,10 @@
 ========================= */
 
 .btn-excluir {
-<<<<<<< HEAD
-    width: 200px;
-    height: 27px;
-    padding: 0;
-=======
-    width: 110px;
     min-height: 32px;
     padding: 7px 12px;
     box-sizing: border-box;
 
->>>>>>> d4d1001be94fc104ee5289ec26601aa1d384be13
     background-color: #C9001B;
     color: #FFFFFF;
     border: none;
@@ -349,6 +339,7 @@
     height: 46px;
     min-height: 46px;
     box-sizing: border-box;
+    resize: none;
 
     background-color: rgba(255, 255, 255, 0.04);
     font-family: "Roboto", sans-serif;

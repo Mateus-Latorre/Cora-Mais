@@ -88,7 +88,12 @@ function Login() {
 
         <p>Bem-vindo de volta, entre na sua conta</p>
 
-        <form className="login-form">
+        <form className="login-form"
+        onSubmit={(e)=>{
+          e.preventDefault();
+          login()
+        }}
+        >
           {/* E-MAIL */}
           <div className="input-wrapper">
             <input
@@ -126,9 +131,8 @@ function Login() {
 
           {/* BOTÃO */}
           <button
-            type="button"
+            type="submit"
             className="login-button"
-            onClick={login}
           >
             Entrar
           </button>

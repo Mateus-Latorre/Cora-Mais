@@ -102,17 +102,16 @@ const formatarData = (data) => {
     (o) => o.idOstatus === "ANDAMENTO",
   ).length;
 
-  const finalizadas = ocorrenciasFiltradas.filter(
-    (o) => o.idOstatus === "FINALIZADA",
-  ).length;
-
   const feedback = ocorrenciasFiltradas.filter(
     (o) => o.idOstatus === "FEEDBACK",
   ).length;
 
+  const finalizadas = ocorrenciasFiltradas.filter(
+    (o) => o.idOstatus === "FINALIZADA"
+  ).length + feedback; // Adiciona o número de ocorrências com status "FEEDBACK" ao total de finalizadas
 
   // Total de ocorrências após a aplicação dos filtros
-  const total = ocorrenciasFiltradas.length - feedback; // Subtrai o número de ocorrências com status "FEEDBACK" do total
+  const total = ocorrenciasFiltradas.length ; // Subtrai o número de ocorrências com status "FEEDBACK" do total
 
   // ==========================================
   // CARREGAR OCORRÊNCIAS

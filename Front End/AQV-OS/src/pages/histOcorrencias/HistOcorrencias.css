@@ -352,16 +352,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     background-color: rgba(173, 213, 255, 0.08);
 }
 
-<<<<<<< HEAD
 .informacoes-ocorrencia strong {
     font-size: 15px;
     display: block;
     max-width: 300px;
     overflow-wrap: break-word;
-=======
-.tabela-ocorrencias strong {
-    font-size: 14px;
->>>>>>> d4d1001be94fc104ee5289ec26601aa1d384be13
 }
 
 .tabela-ocorrencias p {

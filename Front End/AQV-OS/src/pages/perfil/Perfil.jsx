@@ -1,4 +1,3 @@
-
 import "./Perfil.css";
 import Menu from "../../components/menu/menu";
 import { useContext, useState } from "react";
@@ -25,6 +24,20 @@ const Perfil = () => {
       </div>
     );
   }
+
+  const formatarTelefone = (telefone) => {
+    const numeros = String(telefone || "").replace(/\D/g, "");
+
+    if (numeros.length === 11) {
+      return `(${numeros.slice(0, 2)}) ${numeros.slice(2)}`;
+    }
+
+    if (numeros.length === 10) {
+      return `(${numeros.slice(0, 2)}) ${numeros.slice(2)}`;
+    }
+
+    return telefone || "Não informado";
+  };
 
   // Recupera o perfil e o ID do usuário
   const perfil = usuario.role ?? usuario.perfil;
@@ -158,7 +171,7 @@ const Perfil = () => {
 
               <div className="Info_txt">
                 <p className="T_desc">Telefone</p>
-                <p className="txt_desc">{usuario.numero}</p>
+                <p className="txt_desc">{formatarTelefone(usuario?.numero)}</p>
               </div>
             </div>
 
@@ -234,5 +247,3 @@ const Perfil = () => {
 };
 
 export default Perfil;
-
-

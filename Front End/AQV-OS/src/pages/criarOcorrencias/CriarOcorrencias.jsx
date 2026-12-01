@@ -38,42 +38,46 @@ const NovaOcorrencia = () => {
         }
     };
 
-    const cadastrarOcorrencia = async () => {
-        try {
-            const token = localStorage.getItem("token");
+ const cadastrarOcorrencia = async () => {
+    try {
+        const token = localStorage.getItem("token");
 
-            const ocorrenciaDados = {
-                titulo: titulo,
-                descricao: descricao,
-                idAluno: IdAluno,
-                prioridade: prioridade,
-                anexo: null
-            };
+        const ocorrenciaDados = {
+            titulo: titulo,
+            descricao: descricao,
+            idAluno: IdAluno,
+            prioridade: prioridade,
+            anexo: null
+        };
 
-            const resposta = await api.post("/Ocorrencia", ocorrenciaDados,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            );
+        await api.post("/Ocorrencia", ocorrenciaDados, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
 
-            alert("Ocorrência cadastrada com sucesso!");
+        await Swal.fire({
+            title: "Ocorrência cadastrada!",
+            text: "A ocorrência foi cadastrada com sucesso.",
+            icon: "success",
+            confirmButtonText: "Entendi"
+        });
 
-            setTitulo("");
-            setDescricao("");
-            setPrioridade("");
+        setTitulo("");
+        setDescricao("");
+        setPrioridade("");
 
-        } catch (erro) {
-            console.error(
-                "Erro:",
-                erro.response?.data || erro.message
-            );
-            console.log(usuario.perfil)
+    } catch (erro) {
+        console.error("Erro ao cadastrar:", erro.response?.data || erro);
 
-            alert("Erro ao cadastrar ocorrência!");
-        }
-    };
+        await Swal.fire({
+            title: "Ocorrência não cadastrada!",
+            text: "Houve um erro ao cadastrar a ocorrência.",
+            icon: "error",
+            confirmButtonText: "Entendi"
+        });
+    }
+};
 
     // Filtrar Alunos
 
