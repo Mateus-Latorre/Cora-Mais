@@ -47,7 +47,7 @@ const Perfil = () => {
   const imagens = {
     Professor: "/professor.svg.svg",
     AQV: "/aqv.png",
-    Coordenador: "/coordenador.svg.svg",
+    Coordenador: "/coordenador.png",
   };
 
   const classes = {

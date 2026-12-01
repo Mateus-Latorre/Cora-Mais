@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> ddbcfe7f3748b2f00db441a057f8e70df003d923
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;600;700&display=swap');
 
 /* ==========================================
@@ -406,7 +410,7 @@
 
 .criar-ocorrencia-body .alu span {
     font-size: 12px;
-    color: #ADD5FF;
+    color: #ADD5FF; 
 }
 
 /* NENHUM RESULTADO */
@@ -429,7 +433,10 @@
     width: 100%;
     min-width: 0;
     min-height: 120px;
+<<<<<<< HEAD
     resize: none;
+=======
+>>>>>>> ddbcfe7f3748b2f00db441a057f8e70df003d923
 
     box-sizing: border-box;
 
@@ -447,6 +454,11 @@
     font-size: 14px;
     line-height: 1.5;
 
+<<<<<<< HEAD
+=======
+    resize: vertical;
+
+>>>>>>> ddbcfe7f3748b2f00db441a057f8e70df003d923
     transition:
         border-color 0.2s ease,
         background-color 0.2s ease;
@@ -467,12 +479,19 @@
     justify-content: center;
     align-items: center;
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> ddbcfe7f3748b2f00db441a057f8e70df003d923
     gap: 10px;
     padding: 14px;
 
     background-color: rgba(183, 217, 254, 0.25);
 
+<<<<<<< HEAD
+=======
+    border: 1px dashed rgba(173, 213, 255, 0.5);
+>>>>>>> ddbcfe7f3748b2f00db441a057f8e70df003d923
     border-radius: 6px;
 }
 
@@ -631,4 +650,8 @@
     .criar-ocorrencia-body .boxD {
         padding: 12px;
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> ddbcfe7f3748b2f00db441a057f8e70df003d923

@@ -5,7 +5,9 @@ import "./Notificacoes.css";
 import { AQVContext } from "../../context/AQVContext/AQVContext";
 import { UsuarioContext } from "../../context/UsuarioContext/UsuarioContext";
 import api from "../../services/Services";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+
+const LISTA_VAZIA = [];
 
 const Notificacoes = () => {
   // Estados
@@ -13,30 +15,88 @@ const Notificacoes = () => {
   const [usuariosPorNotificacao, setUsuariosPorNotificacao] = useState({});
 
   // Contextos
-  const { listagemNotificacao, getNotificacao, marcarComoLidas } =
+  const { listagemNotificacao, getNotificacao, marcarTodasComoLidas } =
     useContext(AQVContext);
+
   const { usuario } = useContext(UsuarioContext);
+  const navigate = useNavigate();
 
   // Garante que notificacoes seja sempre um array
   const notificacoes = Array.isArray(listagemNotificacao)
     ? listagemNotificacao
-    : [];
+    : LISTA_VAZIA;
 
   // ID do usuário logado
   const idLogado = usuario?.idUsuario ?? usuario?.id;
 
-  // 1. Busca as notificações do usuário logado
+  // 1. Buscar notificações do usuário
   useEffect(() => {
     if (idLogado) {
       getNotificacao(idLogado);
     }
   }, [idLogado]);
-  useEffect(() => {
-    if (idLogado) {
-      marcarComoLidas(idLogado);
+
+  // 2. Marcar uma notificação como lida
+  const marcarLida = async (idNotificacao) => {
+    try {
+      await api.patch(`/Notificacao/${idNotificacao}/lida`);
+
+      console.log("Notificação marcada como lida:", idNotificacao);
+    } catch (error) {
+      console.error(
+        "Erro ao marcar notificação como lida:",
+        error.response?.data || error.message,
+      );
+
+      console.error("Status HTTP:", error.response?.status);
+      return false;
     }
-  }, [idLogado]);
-  // 2. Busca a ocorrência e depois o usuário que registrou
+
+    // Atualiza a lista depois de marcar
+    try {
+      if (idLogado) {
+        await getNotificacao(idLogado);
+      }
+    } catch (error) {
+      console.error(
+        "Erro ao atualizar notificações:",
+        error.response?.data || error.message,
+      );
+    }
+
+    return true;
+  };
+
+  // 3. Abrir ocorrência e marcar notificação como lida
+  const abrirNotificacao = async (event, notificacao) => {
+    event.preventDefault();
+
+    await marcarLida(notificacao.idNotificacao);
+
+    if (notificacao.idOcorrencia) {
+      navigate(`/Ocorrencias/${notificacao.idOcorrencia}`);
+    }
+  };
+
+  // 4. Marcar todas como lidas
+  const marcarTodas = async () => {
+    try {
+      await marcarTodasComoLidas(idLogado);
+
+      if (idLogado) {
+        await getNotificacao(idLogado);
+      }
+
+      console.log("Todas as notificações foram marcadas como lidas.");
+    } catch (error) {
+      console.error(
+        "Erro ao marcar todas como lidas:",
+        error.response?.data || error.message,
+      );
+    }
+  };
+
+  // 5. Buscar a ocorrência e o usuário que a registrou
   useEffect(() => {
     let ativo = true;
 
@@ -46,7 +106,6 @@ const Notificacoes = () => {
       const resultados = await Promise.all(
         notificacoes.map(async (notificacao) => {
           try {
-            // Verifica se a notificação possui uma ocorrência
             if (!notificacao.idOcorrencia) {
               return [
                 notificacao.idNotificacao,
@@ -54,17 +113,12 @@ const Notificacoes = () => {
               ];
             }
 
-            // PRIMEIRO: busca a ocorrência relacionada à notificação
+            // Busca a ocorrência
             const respostaOcorrencia = await api.get(
               `/Ocorrencia/${notificacao.idOcorrencia}`,
             );
 
-            console.log("DADOS DA OCORRÊNCIA:", respostaOcorrencia.data);
-
-            // Pega o ID do usuário que registrou a ocorrência
             const idUsuario = respostaOcorrencia.data?.idUsuario;
-
-            console.log("ID DO USUÁRIO DA OCORRÊNCIA:", idUsuario);
 
             if (!idUsuario) {
               return [
@@ -73,12 +127,10 @@ const Notificacoes = () => {
               ];
             }
 
-            // SEGUNDO: busca os dados do usuário
-            // Evita consultar várias vezes o mesmo usuário
+            // Evita buscar o mesmo usuário várias vezes
             if (!cacheUsuarios.has(idUsuario)) {
               cacheUsuarios.set(
                 idUsuario,
-
                 api
                   .get(`/Usuario/${idUsuario}`)
                   .then((resposta) => resposta.data)
@@ -95,9 +147,6 @@ const Notificacoes = () => {
 
             const dadosUsuario = await cacheUsuarios.get(idUsuario);
 
-            console.log("DADOS DO USUÁRIO:", dadosUsuario);
-
-            // Associa o usuário à notificação correspondente
             return [
               notificacao.idNotificacao,
               {
@@ -135,7 +184,7 @@ const Notificacoes = () => {
     };
   }, [notificacoes]);
 
-  // 3. Filtra as notificações não lidas
+  // 6. Filtrar notificações não lidas
   const notificacoesNaoLidas = notificacoes.filter(
     (notificacao) => !notificacao.lida,
   );
@@ -143,10 +192,9 @@ const Notificacoes = () => {
   const notificacoesFiltradas =
     aba === "todas" ? notificacoes : notificacoesNaoLidas;
 
-  // 4. Tela
+  // 7. Tela
   return (
     <div className="fundo-pagina notificacoes-body">
-      {/* Menu */}
       <Menu />
 
       <div className="container">
@@ -163,7 +211,8 @@ const Notificacoes = () => {
           <div className="btn-lidas">
             <button
               className="noti_lidas"
-              onClick={() => marcarComoLidas(idLogado)}
+              onClick={marcarTodas}
+              disabled={notificacoesNaoLidas.length === 0}
             >
               <img src="/lidas.png" alt="" className="lidas_img" />
 
@@ -223,7 +272,7 @@ const Notificacoes = () => {
 
               const nomeData = ehHoje ? "Hoje" : dataFormatada;
 
-              // Recupera o usuário associado à ocorrência
+              // Recupera o usuário associado
               const resultadoUsuario =
                 usuariosPorNotificacao[notificacao.idNotificacao];
 
@@ -251,6 +300,9 @@ const Notificacoes = () => {
                       <Link
                         className="campo-noti-txt"
                         to={`/Ocorrencias/${notificacao.idOcorrencia}`}
+                        onClick={(event) =>
+                          abrirNotificacao(event, notificacao)
+                        }
                       >
                         <p className="txt-noti">
                           <span className="noti-prof">{nomeUsuario}</span>{" "}

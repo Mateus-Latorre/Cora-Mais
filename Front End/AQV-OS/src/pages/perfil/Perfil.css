@@ -611,7 +611,10 @@
     .titulo_2_ {
         font-size: 22px;
     }
+<<<<<<< HEAD
 
+=======
+>>>>>>> ddbcfe7f3748b2f00db441a057f8e70df003d923
 .perfil-body {
     display: flex;
     max-width: 100vw;
@@ -830,5 +833,10 @@
     /* display: flex; */
     justify-content: flex-end;
     /* margin-top: 3px; */
+<<<<<<< HEAD
 }   
 }
+=======
+
+}}
+>>>>>>> ddbcfe7f3748b2f00db441a057f8e70df003d923
