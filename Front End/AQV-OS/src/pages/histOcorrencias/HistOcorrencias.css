@@ -243,6 +243,7 @@
 
 .filtros-ocorrencias .input-container {
   position: relative;
+  z-index: var(--z-conteudo, 1);
 
   width: 100%;
   min-width: 0;
@@ -327,10 +328,10 @@
   left: 0;
 
   width: 100%;
-  max-height: 230px;
+  max-height: min(230px, 40dvh);
 
   overflow-y: auto;
-  z-index: 9999;
+  z-index: var(--z-dropdown, 200);
 
   box-sizing: border-box;
 
@@ -508,7 +509,7 @@
   gap: 10px;
 
   width: 100%;
-  min-width: 850px;
+  min-width: 0;
   min-height: 55px;
 
   padding: 10px 14px;
@@ -591,7 +592,6 @@
 }
 
 .informacoes-ocorrencia:hover {
-<<<<<<< HEAD
     background-color: rgba(173, 213, 255, 0.08);
 }
 
@@ -622,9 +622,6 @@
     min-width: 0;
     overflow-wrap: anywhere;
     font-size: 14px;
-=======
-  background-color: rgba(173, 213, 255, 0.08);
->>>>>>> ddbcfe7f3748b2f00db441a057f8e70df003d923
 }
 
 /* ==========================================
@@ -871,6 +868,7 @@
     gap: 15px;
     margin-bottom: 25px;
   }
+
 
   .div-Botao h1 {
     font-size: 27px;

@@ -42,71 +42,6 @@ const NovaOcorrencia = () => {
     }
   };
 
-<<<<<<< HEAD
- const cadastrarOcorrencia = async () => {
-    try {
-        const token = localStorage.getItem("token");
-
-        const ocorrenciaDados = {
-            titulo: titulo,
-            descricao: descricao,
-            idAluno: IdAluno,
-            prioridade: prioridade,
-            anexo: null
-        };
-
-        await api.post("/Ocorrencia", ocorrenciaDados, {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        });
-
-        await Swal.fire({
-            title: "Ocorrência cadastrada!",
-            text: "A ocorrência foi cadastrada com sucesso.",
-            icon: "success",
-            confirmButtonText: "Entendi"
-        });
-
-        setTitulo("");
-        setDescricao("");
-        setPrioridade("");
-
-    } catch (erro) {
-        console.error("Erro ao cadastrar:", erro.response?.data || erro);
-
-        await Swal.fire({
-            title: "Ocorrência não cadastrada!",
-            text: "Houve um erro ao cadastrar a ocorrência.",
-            icon: "error",
-            confirmButtonText: "Entendi"
-        });
-    }
-};
-
-    // Filtrar Alunos
-
-    const alunosEncontrados = listaAluno.filter((aluno) => {
-        const nome = String(aluno?.nome || "").toLowerCase();
-        const cpf = String(aluno?.cpf || "").replace(/\D/g, "");
-
-        const pesquisa = busca.trim().toLowerCase();
-        const pesquisaCPF = busca.replace(/\D/g, "");
-
-        return (
-            aluno &&
-            pesquisa.length > 0 &&
-            (
-                nome.includes(pesquisa) ||
-                (pesquisaCPF.length > 0 && cpf.includes(pesquisaCPF))
-            )
-        );
-    });
-
-    useEffect(() => {
-        getAlunos();
-    }, []);
-=======
   const cadastrarOcorrencia = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -145,7 +80,6 @@ const NovaOcorrencia = () => {
   };
 
   // Filtrar Alunos
->>>>>>> ddbcfe7f3748b2f00db441a057f8e70df003d923
 
   const alunosEncontrados = listaAluno.filter((aluno) => {
     const nome = String(aluno?.nome || "").toLowerCase();
@@ -186,7 +120,7 @@ const NovaOcorrencia = () => {
         >
           <div className="box">
             <div className="caixa-icons">
-              <img src="identificacao.svg" alt="" />
+              <img src="/identificacao.svg" alt="" />
 
               <h3>Identificação da Ocorrência</h3>
             </div>
@@ -223,7 +157,7 @@ const NovaOcorrencia = () => {
 
           <div className="box">
             <div className="caixa-icons">
-              <img src="estudante.svg" alt="" />
+              <img src="/estudante.svg" alt="" />
 
               <h3>Estudante</h3>
             </div>
@@ -232,7 +166,7 @@ const NovaOcorrencia = () => {
                 <h5>Selecione o estudante *</h5>
                 <div className="input-container">
                   <i className="fa-solid fa-user icon">
-                    <img src="lupa.svg" alt="" />
+                    <img src="/lupa.svg" alt="" />
                   </i>
 
                   <input
@@ -283,7 +217,7 @@ const NovaOcorrencia = () => {
 
           <div className="boxD">
             <div className="caixa-icons">
-              <img src="descriçao.svg" alt="" />
+              <img src="/descriçao.svg" alt="" />
 
               <h3>Descrição da Ocorrência</h3>
             </div>
@@ -298,7 +232,7 @@ const NovaOcorrencia = () => {
 
           <div className="boxD">
             <div className="caixa-icons">
-              <img src="aviao-papel.svg" alt="" />
+              <img src="/aviao-papel.svg" alt="" />
 
               <h3>Ações</h3>
             </div>

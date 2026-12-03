@@ -146,8 +146,6 @@ const Perfil = () => {
           <img src={img} alt="Foto do perfil" className={imgStyle} />
 
           <div className="Desc">
-            <img src="/editar.png" alt="" className="imgEdit" />
-
             <div className="Info">
               <img src="/pessoa.svg" alt="" className="imgDesc" />
 

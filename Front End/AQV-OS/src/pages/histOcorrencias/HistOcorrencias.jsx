@@ -218,16 +218,12 @@ const HistOcorrencias = () => {
     (o) => o.idOstatus === "FEEDBACK",
   ).length;
 
-<<<<<<< HEAD
   const finalizadas = ocorrenciasFiltradas.filter(
     (o) => o.idOstatus === "FINALIZADA"
   ).length + feedback; // Adiciona o número de ocorrências com status "FEEDBACK" ao total de finalizadas
 
-  // Total de ocorrências após a aplicação dos filtros
-  const total = ocorrenciasFiltradas.length ; // Subtrai o número de ocorrências com status "FEEDBACK" do total
-=======
+ // Subtrai o número de ocorrências com status "FEEDBACK" do total
   const total = ocorrenciasFiltradas.length - feedback;
->>>>>>> ddbcfe7f3748b2f00db441a057f8e70df003d923
 
   // ==========================================
   // CARREGAR OCORRÊNCIAS

@@ -271,7 +271,7 @@
   gap: 5px;
 
   cursor: pointer;
-  z-index: 1003;
+  z-index: var(--z-botao-menu, 1003);
 }
 
 .botao-menu-mobile span {
@@ -352,7 +352,7 @@
     padding: 0;
 
     background-color: rgba(0, 0, 0, 0.65);
-    z-index: 1000;
+    z-index: var(--z-menu, 1000);
   }
 
   .menu {
@@ -376,7 +376,7 @@
     transform: translateX(-100%) !important;
     transition: transform 0.3s ease-in-out !important;
     overflow: hidden !important;
-    z-index: 1001 !important;
+    z-index: var(--z-menu-aberto, 1001) !important;
   }
 
   .menu.menu-aberto {
@@ -441,6 +441,16 @@
     width: 270px !important;
     max-width: 85vw !important;
     padding: 10px 16px !important;
+  }
+
+  /* O menu e coluna com rolagem interna: o link Sair precisa vir DEPOIS
+     das rotas para nao ser empurrado para fora da area visivel. */
+  .rota-sair {
+    order: 1;
+  }
+
+  .rotas {
+    order: 0;
   }
 
   .logo {

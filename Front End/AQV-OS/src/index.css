@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Dancing+Script:wght@400..700&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Satisfy&display=swap');
 
 * {
-  transition: all 0.5s ease-out;
   box-sizing: border-box;
   font-family: "Roboto";
   margin: 0px;
@@ -24,6 +23,13 @@
 
   --laranja-transparente: rgb(255, 172, 120,0.5);
   --branco: rgb(248, 250, 252);
+
+  /* CAMADAS (empilhamento) — mantenha esta ordem para nada ficar por baixo */
+  --z-conteudo: 1;
+  --z-dropdown: 200;
+  --z-menu: 1000;
+  --z-menu-aberto: 1001;
+  --z-botao-menu: 1003;
 }
 
 /* FUNDO PADRÃO DO AQV-OS */

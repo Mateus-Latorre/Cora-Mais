@@ -403,7 +403,7 @@ const Ocorrencias = () => {
         }
 
         // Busca somente os responsáveis vinculados ao aluno
-        endpoint = `/Responsavel/Aluno/${idAluno}`;
+        endpoint = `/Responsavel/Aluno/${idAluno}`; 
       }
 
       if (tipo === "Coordenador") {
